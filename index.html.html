@@ -2543,19 +2543,21 @@
       // (Monetag's documented placement) because a tag parked inside a hidden,
       // zero-height container is often skipped by the ad renderer.
       const CONVERT_AD_TAGS = [
-        'https://3nbf4.com/act/files/tag.min.js?z=12406392',
-        'https://5gvci.com/act/files/tag.min.js?z=12406587'
+        { src: 'https://quge5.com/88/tag.min.js', zone: '319440' },
+        { src: 'https://3nbf4.com/act/files/tag.min.js?z=12406392' },
+        { src: 'https://5gvci.com/act/files/tag.min.js?z=12406587' }
       ];
       let convertAdsLoaded = false;
 
       function loadConvertAds() {
         if (convertAdsLoaded) return;
         convertAdsLoaded = true;
-        CONVERT_AD_TAGS.forEach(function (src) {
+        CONVERT_AD_TAGS.forEach(function (item) {
           const tag = document.createElement('script');
-          tag.src = src;
+          tag.src = item.src;
           tag.async = true;
           tag.setAttribute('data-cfasync', 'false');
+          if (item.zone) tag.setAttribute('data-zone', item.zone);
           document.head.appendChild(tag);
         });
       }
