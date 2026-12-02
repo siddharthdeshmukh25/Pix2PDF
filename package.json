@@ -1,0 +1,12 @@
+{
+  "name": "pix2pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pix2PDF — free browser-based image to PDF converter",
+  "scripts": {
+    "dev": "python -m http.server 4317 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

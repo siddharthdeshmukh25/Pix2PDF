@@ -1209,6 +1209,10 @@
             All images you select for conversion are processed exclusively inside your own web browser. Your files are never uploaded to our servers, never stored in any cloud database, and never shared with third parties. Closing or refreshing the browser tab immediately clears all temporary image data from device memory.
           </p>
 
+          <p>
+            The only information that ever leaves your device is what you choose to type into our <strong>Contact Us</strong> form (your name, email address, subject and message). That message is delivered to our inbox by email so we can reply to you; images you convert are never attached to it or uploaded anywhere.
+          </p>
+
           <h2 class="text-lg font-bold text-slate-900 pt-2">2. Cookies &amp; Advertising (Google AdSense)</h2>
           <p>
             To keep Pix2PDF free for everyone, we may display advertisements served by third-party ad networks such as <strong>Google AdSense</strong>. Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.
@@ -1328,17 +1332,27 @@
             <textarea id="contact-message" rows="4" required placeholder="Tell us how we can help..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"></textarea>
           </div>
 
-          <button type="submit" class="brand-gradient text-white font-semibold text-sm px-7 py-3.5 rounded-xl shadow-md shadow-brand-600/20 hover:shadow-lg transition-all inline-flex items-center gap-2">
+          <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+          <button id="contact-submit-btn" type="submit" class="brand-gradient text-white font-semibold text-sm px-7 py-3.5 rounded-xl shadow-md shadow-brand-600/20 hover:shadow-lg transition-all inline-flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
             <i data-lucide="send" class="w-4 h-4"></i>
-            Send Message
+            <span id="contact-submit-label">Send Message</span>
           </button>
         </form>
 
         <div id="contact-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-start gap-3">
           <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
           <div>
-            <div class="font-bold">Message received!</div>
-            <p class="mt-0.5 text-emerald-700">Thank you for contacting Pix2PDF. We appreciate your feedback and will review your inquiry shortly.</p>
+            <div class="font-bold">Message sent successfully!</div>
+            <p class="mt-0.5 text-emerald-700">Thank you for contacting Pix2PDF. Your message reached our inbox and we will reply as soon as possible.</p>
+          </div>
+        </div>
+
+        <div id="contact-error" class="hidden mt-6 p-5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-start gap-3">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>
+          <div>
+            <div class="font-bold">Message could not be sent</div>
+            <p id="contact-error-text" class="mt-0.5 text-rose-700">Please try again, or email us directly at sd6177723@gmail.com.</p>
           </div>
         </div>
       </div>
@@ -1392,7 +1406,7 @@
 
       <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
         <p>&copy; 2026 Pix2PDF. All rights reserved.</p>
-        <p>100% Client-Side Processing &bull; Built for Speed &amp; Accuracy</p>
+        <p>Free Image to PDF Converter &bull; No Sign-Up &bull; No Watermark</p>
       </div>
     </div>
   </footer>
@@ -1481,7 +1495,12 @@
         mobileMenu: document.getElementById('mobile-menu'),
         toastContainer: document.getElementById('toast-container'),
         contactForm: document.getElementById('contact-form'),
-        contactSuccess: document.getElementById('contact-success')
+        contactSuccess: document.getElementById('contact-success'),
+        contactError: document.getElementById('contact-error'),
+        contactErrorText: document.getElementById('contact-error-text'),
+        contactSubmitBtn: document.getElementById('contact-submit-btn'),
+        contactSubmitLabel: document.getElementById('contact-submit-label'),
+        contactWebsite: document.getElementById('contact-website')
       };
 
       // -------------------- UTILITIES --------------------
@@ -2658,13 +2677,52 @@
 
       window.addEventListener('hashchange', syncRouteFromHash);
 
-      // Contact Form Submission
+      // Contact Form Submission (sent to our inbox through /api/contact)
       if (els.contactForm) {
         els.contactForm.addEventListener('submit', function (e) {
           e.preventDefault();
-          els.contactForm.reset();
-          els.contactSuccess.classList.remove('hidden');
-          showToast('Thank you! Your message has been sent.', 'success');
+
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const subject = document.getElementById('contact-subject').value.trim();
+          const message = document.getElementById('contact-message').value.trim();
+          const website = els.contactWebsite ? els.contactWebsite.value : '';
+
+          els.contactSuccess.classList.add('hidden');
+          els.contactError.classList.add('hidden');
+
+          els.contactSubmitBtn.disabled = true;
+          els.contactSubmitLabel.textContent = 'Sending...';
+
+          fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              subject: subject,
+              message: message,
+              website: website
+            })
+          }).then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              return { ok: response.ok && data.ok === true, error: data.error };
+            });
+          }).then(function (result) {
+            if (!result.ok) throw new Error(result.error || 'Could not send your message.');
+            els.contactForm.reset();
+            els.contactSuccess.classList.remove('hidden');
+            showToast('Message sent! We will reply soon.', 'success');
+          }).catch(function (err) {
+            els.contactErrorText.textContent = (err && err.message ? err.message : 'Something went wrong.') +
+              ' You can also email us directly at sd6177723@gmail.com.';
+            els.contactError.classList.remove('hidden');
+            showToast('Message not sent. Please try again.', 'error');
+          }).finally(function () {
+            els.contactSubmitBtn.disabled = false;
+            els.contactSubmitLabel.textContent = 'Send Message';
+            refreshIcons();
+          });
         });
       }
 
