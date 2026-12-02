@@ -268,6 +268,66 @@
       scrollbar-width: none;
     }
 
+    /* Drag-to-reorder handle: works with touch, pen and mouse */
+    .drag-handle {
+      touch-action: none;
+      cursor: grab;
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+    .image-card .preview-page img {
+      pointer-events: none;
+    }
+    .image-card.drag-over {
+      border-color: #4F46E5 !important;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+
+    /* Per-page canvas editor */
+    #image-editor-modal {
+      -webkit-tap-highlight-color: transparent;
+    }
+    #editor-canvas {
+      display: block;
+      touch-action: none;
+      cursor: grab;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    #editor-canvas.cursor-grabbing {
+      cursor: grabbing;
+    }
+    .editor-zoom {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    .editor-zoom::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #4F46E5;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+    .editor-zoom::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4F46E5;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+
     /* ==================== MOBILE IMAGE PREVIEWS ====================
        Three compact preview cards per row with smooth horizontal swipe.
        Desktop keeps the normal responsive grid. */
@@ -386,6 +446,60 @@
   <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
   <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
 
+  <!-- ==================== PER-PAGE CANVAS EDITOR (MODAL) ==================== -->
+  <div id="image-editor-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-sm p-0 sm:p-6 sm:items-center sm:justify-center" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="bg-white w-full h-full sm:h-[92vh] sm:max-w-3xl sm:mx-auto sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+
+      <!-- Header -->
+      <div class="px-4 sm:px-6 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 id="editor-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Edit Page</h2>
+          <p class="text-[11px] sm:text-xs text-slate-500">Drag the photo to move it &bull; zoom to crop</p>
+        </div>
+        <button id="editor-close" type="button" aria-label="Close editor" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Canvas stage -->
+      <div id="editor-stage-wrap" class="flex-1 min-h-0 bg-slate-100 flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+        <canvas id="editor-canvas" class="bg-white shadow-md border border-slate-200 rounded-sm"></canvas>
+      </div>
+
+      <!-- Controls -->
+      <div class="border-t border-slate-100 p-3.5 sm:p-5 space-y-4">
+        <div class="flex items-center justify-center gap-2">
+          <button id="editor-rotate-left" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Left
+          </button>
+          <button id="editor-rotate-right" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i> Right
+          </button>
+          <button id="editor-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Reset
+          </button>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="editor-zoom" class="text-xs font-bold uppercase tracking-wider text-slate-600">Zoom / Crop</label>
+            <span id="editor-zoom-label" class="text-xs font-semibold text-brand-700">100%</span>
+          </div>
+          <input id="editor-zoom" type="range" min="1" max="3" step="0.05" value="1" class="editor-zoom" aria-label="Zoom and crop percentage" />
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button id="editor-delete" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-sm font-semibold transition-colors">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Delete
+          </button>
+          <button id="editor-done" type="button" class="flex-1 brand-gradient text-white font-bold text-sm py-3 rounded-2xl shadow-lg shadow-brand-600/25 hover:shadow-xl active:scale-[0.99] transition-all inline-flex items-center justify-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i> Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden File Input (Shared for initial upload & adding more images) -->
   <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/bmp,image/gif" multiple class="hidden" />
 
@@ -467,7 +581,7 @@
                   <span id="image-count-badge" class="inline-flex items-center justify-center min-w-[2rem] h-8 px-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">0</span>
                   <div>
                     <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Selected Images</h2>
-                    <p class="text-xs text-slate-500">Drag cards or use arrows to reorder pages</p>
+                    <p class="text-xs text-slate-500">Tap a page to edit it &bull; drag the grip handle to move it</p>
                   </div>
                 </div>
 
@@ -1002,7 +1116,7 @@
               <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
             </button>
             <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-              On desktop, simply drag and drop any image card into a new position. On both mobile and desktop, you can also tap the left/right arrows on each card to move pages, click the rotate button to turn an image 90&deg;, or use the A&ndash;Z sort button to order files alphabetically.
+              Drag the grip handle at the top of any card to move that page to a new position &mdash; it works on touch screens and with a mouse. You can also use the left/right arrows on each card, tap the pencil (or the preview itself) to open that single image on its own canvas and rotate, zoom or reposition it, or use the A&ndash;Z sort button to order files alphabetically.
             </div>
           </div>
 
@@ -1290,7 +1404,7 @@
 
       // -------------------- APPLICATION STATE --------------------
       const state = {
-        images: [], // { id, file, name, url, width, height, rotation }
+        images: [], // { id, file, name, url, width, height, rotation, zoom, panX, panY }
         orientation: 'portrait', // 'portrait' | 'landscape'
         pageSize: 'a4',          // 'a4' | 'fit' | 'letter'
         margin: 'none',          // 'none' | 'small' | 'big'
@@ -1318,6 +1432,18 @@
         stageWorkspace: document.getElementById('stage-workspace'),
         stageResult: document.getElementById('stage-result'),
         imageGrid: document.getElementById('image-grid'),
+        editorModal: document.getElementById('image-editor-modal'),
+        editorTitle: document.getElementById('editor-title'),
+        editorStageWrap: document.getElementById('editor-stage-wrap'),
+        editorCanvas: document.getElementById('editor-canvas'),
+        editorZoom: document.getElementById('editor-zoom'),
+        editorZoomLabel: document.getElementById('editor-zoom-label'),
+        editorRotateLeft: document.getElementById('editor-rotate-left'),
+        editorRotateRight: document.getElementById('editor-rotate-right'),
+        editorReset: document.getElementById('editor-reset'),
+        editorDelete: document.getElementById('editor-delete'),
+        editorDone: document.getElementById('editor-done'),
+        editorClose: document.getElementById('editor-close'),
         imageCountBadge: document.getElementById('image-count-badge'),
         addMoreBtn: document.getElementById('add-more-btn'),
         sortAzBtn: document.getElementById('sort-az-btn'),
@@ -1529,7 +1655,10 @@
               url: url,
               width: img.naturalWidth || 1000,
               height: img.naturalHeight || 1000,
-              rotation: 0
+              rotation: 0,
+              zoom: 1,
+              panX: 0,
+              panY: 0
             });
           };
           img.onerror = function () {
@@ -1609,13 +1738,21 @@
           const displayH = isRotatedOdd ? item.width : item.height;
 
           return (
-            '<div class="image-card bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group" draggable="true" data-id="' + item.id + '">' +
-              '<!-- Top Bar: Page Number & Quick Actions -->' +
-              '<div class="card-toolbar px-3 py-2 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70">' +
-                '<span class="page-badge inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md">' +
-                  'Page ' + (idx + 1) +
-                '</span>' +
-                '<div class="card-actions flex items-center gap-1">' +
+            '<div class="image-card cursor-pointer bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group" data-id="' + item.id + '">' +
+              '<!-- Top Bar: Drag Handle, Page Number & Quick Actions -->' +
+              '<div class="card-toolbar px-2.5 py-2 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70">' +
+                '<div class="card-toolbar-left flex items-center gap-0.5 min-w-0">' +
+                  '<button type="button" data-action="drag" data-id="' + item.id + '" title="Drag to move this page" aria-label="Drag to reorder page ' + (idx + 1) + '" class="drag-handle p-1 -ml-0.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 transition-colors">' +
+                    '<i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>' +
+                  '</button>' +
+                  '<span class="page-badge inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md whitespace-nowrap">' +
+                    'Page ' + (idx + 1) +
+                  '</span>' +
+                '</div>' +
+                '<div class="card-actions flex items-center gap-0.5">' +
+                  '<button type="button" data-action="edit" data-id="' + item.id + '" title="Edit this image on canvas" aria-label="Edit page ' + (idx + 1) + '" class="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors">' +
+                    '<i data-lucide="pencil" class="w-3.5 h-3.5"></i>' +
+                  '</button>' +
                   '<button type="button" data-action="move-left" data-id="' + item.id + '" ' + (idx === 0 ? 'disabled' : '') + ' title="Move Earlier" class="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 disabled:opacity-30 disabled:pointer-events-none transition-colors">' +
                     '<i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>' +
                   '</button>' +
@@ -1634,7 +1771,7 @@
               '<!-- Visual Page Preview Frame -->' +
               '<div class="preview-frame p-3 sm:p-3.5 bg-slate-100/80 flex items-center justify-center flex-1 min-h-[150px] sm:min-h-[165px]">' +
                 '<div class="preview-page w-full max-w-[150px] ' + aspectClass + ' bg-white shadow-sm border border-slate-200 rounded-sm overflow-hidden flex items-center justify-center transition-all duration-200 ' + padClass + '">' +
-                  '<img src="' + item.url + '" alt="' + escapeHtml(item.name) + '" class="max-w-full max-h-full object-contain transition-transform duration-200" style="transform: rotate(' + item.rotation + 'deg);" />' +
+                  '<img src="' + item.url + '" alt="' + escapeHtml(item.name) + '" class="max-w-full max-h-full object-contain transition-transform duration-200" style="transform: rotate(' + item.rotation + 'deg) scale(' + Math.max(1, item.zoom || 1) + ') translate(' + ((item.panX || 0) * 100).toFixed(1) + '%, ' + ((item.panY || 0) * 100).toFixed(1) + '%);" />' +
                 '</div>' +
               '</div>' +
 
@@ -1651,58 +1788,321 @@
         refreshIcons();
       }
 
-      // -------------------- DRAG & DROP REORDERING --------------------
+      // -------------------- DRAG TO REORDER (TOUCH + MOUSE) --------------------
+      let dragSession = null;
+      let suppressCardClick = false;
+
+      function reorderImage(fromId, toId) {
+        const fromIdx = state.images.findIndex(function (i) { return i.id === fromId; });
+        const toIdx = state.images.findIndex(function (i) { return i.id === toId; });
+        if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return false;
+        const moved = state.images.splice(fromIdx, 1)[0];
+        state.images.splice(toIdx, 0, moved);
+        return true;
+      }
+
       function attachDragHandlers() {
-        const cards = els.imageGrid.querySelectorAll('.image-card');
-        cards.forEach(function (card) {
-          card.addEventListener('dragstart', function (e) {
-            state.draggedId = card.getAttribute('data-id');
+        els.imageGrid.querySelectorAll('.drag-handle').forEach(function (handle) {
+          handle.addEventListener('pointerdown', function (e) {
+            if (e.button && e.button !== 0) return;
+            const card = handle.closest('.image-card');
+            if (!card) return;
+            e.preventDefault();
+            e.stopPropagation();
+            dragSession = {
+              id: card.getAttribute('data-id'),
+              card: card,
+              pointerId: e.pointerId,
+              moved: false
+            };
+            suppressCardClick = true;
             card.classList.add('dragging');
-            if (e.dataTransfer) {
-              e.dataTransfer.effectAllowed = 'move';
-              e.dataTransfer.setData('text/plain', state.draggedId);
-            }
+            try { handle.setPointerCapture(e.pointerId); } catch (err) {}
           });
 
-          card.addEventListener('dragend', function () {
-            card.classList.remove('dragging');
-            state.draggedId = null;
+          handle.addEventListener('pointermove', function (e) {
+            if (!dragSession || e.pointerId !== dragSession.pointerId) return;
+            e.preventDefault();
+            dragSession.moved = true;
+
+            // Auto-scroll the horizontal strip near its edges (mobile)
+            const rect = els.imageGrid.getBoundingClientRect();
+            if (e.clientX < rect.left + 36) {
+              els.imageGrid.scrollLeft -= 14;
+            } else if (e.clientX > rect.right - 36) {
+              els.imageGrid.scrollLeft += 14;
+            }
+
+            const under = document.elementFromPoint(e.clientX, e.clientY);
+            const overCard = under && under.closest ? under.closest('.image-card') : null;
             els.imageGrid.querySelectorAll('.image-card').forEach(function (c) {
-              c.classList.remove('drag-over');
+              c.classList.toggle('drag-over', !!overCard && c === overCard && c !== dragSession.card);
             });
           });
 
-          card.addEventListener('dragover', function (e) {
-            if (!state.draggedId) return;
-            e.preventDefault();
-            const targetId = card.getAttribute('data-id');
-            if (targetId && targetId !== state.draggedId) {
-              card.classList.add('drag-over');
+          const finishDrag = function (e) {
+            if (!dragSession || e.pointerId !== dragSession.pointerId) return;
+            const session = dragSession;
+            dragSession = null;
+            session.card.classList.remove('dragging');
+
+            const overCard = els.imageGrid.querySelector('.image-card.drag-over');
+            els.imageGrid.querySelectorAll('.image-card').forEach(function (c) {
+              c.classList.remove('drag-over');
+            });
+
+            if (overCard && session.moved) {
+              const targetId = overCard.getAttribute('data-id');
+              if (reorderImage(session.id, targetId)) {
+                renderImageGrid();
+                showToast('Page moved', 'success');
+              }
             }
-          });
+            setTimeout(function () { suppressCardClick = false; }, 80);
+          };
 
-          card.addEventListener('dragleave', function () {
-            card.classList.remove('drag-over');
-          });
+          handle.addEventListener('pointerup', finishDrag);
+          handle.addEventListener('pointercancel', finishDrag);
+        });
 
-          card.addEventListener('drop', function (e) {
-            if (!state.draggedId) return;
-            e.preventDefault();
-            e.stopPropagation();
-            card.classList.remove('drag-over');
-            const targetId = card.getAttribute('data-id');
-            if (!targetId || targetId === state.draggedId) return;
-
-            const fromIdx = state.images.findIndex(function (i) { return i.id === state.draggedId; });
-            const toIdx = state.images.findIndex(function (i) { return i.id === targetId; });
-            if (fromIdx > -1 && toIdx > -1) {
-              const moved = state.images.splice(fromIdx, 1)[0];
-              state.images.splice(toIdx, 0, moved);
-              renderImageGrid();
-            }
+        // Tap/click anywhere on a card (outside its buttons) to edit that page on canvas
+        els.imageGrid.querySelectorAll('.image-card').forEach(function (card) {
+          card.addEventListener('click', function (e) {
+            if (e.target.closest('button')) return;
+            if (suppressCardClick) return;
+            openImageEditor(card.getAttribute('data-id'));
           });
         });
       }
+
+      // -------------------- PER-IMAGE CANVAS EDITOR --------------------
+      const editorState = {
+        id: null,
+        item: null,
+        img: null,
+        rotation: 0,
+        zoom: 1,
+        panX: 0,
+        panY: 0
+      };
+      let editorDrag = null;
+
+      function clampValue(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+      }
+
+      function editorCanvasSize() {
+        const item = editorState.item;
+        const rot = ((editorState.rotation % 360) + 360) % 360;
+        const isOdd = (rot === 90 || rot === 270);
+        const w0 = item.width || 1000;
+        const h0 = item.height || 1000;
+        const aspect = isOdd ? (h0 / w0) : (w0 / h0);
+
+        const wrap = els.editorStageWrap;
+        const availW = Math.max(100, wrap.clientWidth - 8);
+        const availH = Math.max(100, wrap.clientHeight - 8);
+
+        let cssW = availW;
+        let cssH = cssW / aspect;
+        if (cssH > availH) {
+          cssH = availH;
+          cssW = cssH * aspect;
+        }
+
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        els.editorCanvas.style.width = Math.round(cssW) + 'px';
+        els.editorCanvas.style.height = Math.round(cssH) + 'px';
+        els.editorCanvas.width = Math.max(1, Math.round(cssW * dpr));
+        els.editorCanvas.height = Math.max(1, Math.round(cssH * dpr));
+        drawEditorCanvas();
+      }
+
+      function drawEditorCanvas() {
+        const canvas = els.editorCanvas;
+        const ctx = canvas.getContext('2d');
+        const img = editorState.img;
+        const cw = canvas.width;
+        const ch = canvas.height;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, cw, ch);
+        if (!img || cw < 2 || ch < 2) return;
+
+        const rot = ((editorState.rotation % 360) + 360) % 360;
+        const isOdd = (rot === 90 || rot === 270);
+        const drawW = isOdd ? ch : cw;
+        const drawH = isOdd ? cw : ch;
+        const zoom = Math.max(1, editorState.zoom);
+        const maxX = (cw * (zoom - 1)) / 2;
+        const maxY = (ch * (zoom - 1)) / 2;
+        const offX = (editorState.panX || 0) * maxX;
+        const offY = (editorState.panY || 0) * maxY;
+
+        ctx.save();
+        ctx.translate(cw / 2 + offX, ch / 2 + offY);
+        ctx.rotate((rot * Math.PI) / 180);
+        ctx.scale(zoom, zoom);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+      }
+
+      function syncEditorControls() {
+        els.editorZoom.value = String(editorState.zoom);
+        els.editorZoomLabel.textContent = Math.round(editorState.zoom * 100) + '%';
+      }
+
+      function openImageEditor(id) {
+        const item = state.images.find(function (i) { return i.id === id; });
+        if (!item) return;
+
+        editorState.id = id;
+        editorState.item = item;
+        editorState.img = null;
+        editorState.rotation = item.rotation || 0;
+        editorState.zoom = Math.max(1, item.zoom || 1);
+        editorState.panX = item.panX || 0;
+        editorState.panY = item.panY || 0;
+
+        const idx = state.images.findIndex(function (i) { return i.id === id; });
+        els.editorTitle.textContent = 'Edit Page ' + (idx + 1);
+        syncEditorControls();
+
+        els.editorModal.classList.remove('hidden');
+        els.editorModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        refreshIcons();
+
+        const img = new Image();
+        img.onload = function () {
+          if (editorState.id !== id) return;
+          editorState.img = img;
+          editorCanvasSize();
+        };
+        img.onerror = function () {
+          showToast('Could not load this image for editing.', 'error');
+        };
+        img.src = item.url;
+      }
+
+      function closeImageEditor() {
+        editorState.id = null;
+        editorState.item = null;
+        editorState.img = null;
+        editorDrag = null;
+        els.editorModal.classList.add('hidden');
+        els.editorModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function applyEditorChanges() {
+        const item = state.images.find(function (i) { return i.id === editorState.id; });
+        if (item) {
+          item.rotation = editorState.rotation;
+          item.zoom = editorState.zoom;
+          item.panX = editorState.panX;
+          item.panY = editorState.panY;
+        }
+        closeImageEditor();
+        renderImageGrid();
+      }
+
+      function rotateEditorImage(delta) {
+        editorState.rotation = (editorState.rotation + delta + 360) % 360;
+        editorCanvasSize();
+      }
+
+      // Canvas panning (drag the photo inside the page)
+      els.editorCanvas.addEventListener('pointerdown', function (e) {
+        if (!editorState.img) return;
+        e.preventDefault();
+        editorDrag = {
+          pointerId: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          panX: editorState.panX,
+          panY: editorState.panY
+        };
+        try { els.editorCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        els.editorCanvas.classList.add('cursor-grabbing');
+      });
+
+      els.editorCanvas.addEventListener('pointermove', function (e) {
+        if (!editorDrag || e.pointerId !== editorDrag.pointerId) return;
+        e.preventDefault();
+        const zoom = Math.max(1, editorState.zoom);
+        const canvas = els.editorCanvas;
+        const maxX = (canvas.clientWidth * (zoom - 1)) / 2;
+        const maxY = (canvas.clientHeight * (zoom - 1)) / 2;
+        if (maxX > 0) {
+          editorState.panX = clampValue(editorDrag.panX + (e.clientX - editorDrag.x) / maxX, -1, 1);
+        }
+        if (maxY > 0) {
+          editorState.panY = clampValue(editorDrag.panY + (e.clientY - editorDrag.y) / maxY, -1, 1);
+        }
+        drawEditorCanvas();
+      });
+
+      const endEditorPan = function (e) {
+        if (!editorDrag || e.pointerId !== editorDrag.pointerId) return;
+        editorDrag = null;
+        els.editorCanvas.classList.remove('cursor-grabbing');
+      };
+      els.editorCanvas.addEventListener('pointerup', endEditorPan);
+      els.editorCanvas.addEventListener('pointercancel', endEditorPan);
+
+      els.editorZoom.addEventListener('input', function (e) {
+        editorState.zoom = clampValue(parseFloat(e.target.value) || 1, 1, 3);
+        if (editorState.zoom === 1) {
+          editorState.panX = 0;
+          editorState.panY = 0;
+        }
+        els.editorZoomLabel.textContent = Math.round(editorState.zoom * 100) + '%';
+        drawEditorCanvas();
+      });
+
+      els.editorRotateLeft.addEventListener('click', function () { rotateEditorImage(-90); });
+      els.editorRotateRight.addEventListener('click', function () { rotateEditorImage(90); });
+
+      els.editorReset.addEventListener('click', function () {
+        editorState.rotation = 0;
+        editorState.zoom = 1;
+        editorState.panX = 0;
+        editorState.panY = 0;
+        syncEditorControls();
+        editorCanvasSize();
+        showToast('Page reset', 'info');
+      });
+
+      els.editorDone.addEventListener('click', applyEditorChanges);
+      els.editorClose.addEventListener('click', closeImageEditor);
+
+      els.editorModal.addEventListener('click', function (e) {
+        if (e.target === els.editorModal) closeImageEditor();
+      });
+
+      els.editorDelete.addEventListener('click', function () {
+        const idx = state.images.findIndex(function (i) { return i.id === editorState.id; });
+        if (idx !== -1) {
+          const removed = state.images.splice(idx, 1)[0];
+          if (removed && removed.url) URL.revokeObjectURL(removed.url);
+        }
+        closeImageEditor();
+        renderImageGrid();
+        updateFilenameExtensionUI();
+        showToast('Page deleted', 'info');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !els.editorModal.classList.contains('hidden')) closeImageEditor();
+      });
+
+      window.addEventListener('resize', function () {
+        if (editorState.img && !els.editorModal.classList.contains('hidden')) editorCanvasSize();
+      });
 
       // -------------------- OPTIONS UI SYNC --------------------
       function updateOrientationUI() {
@@ -1753,9 +2153,17 @@
               ctx.fillStyle = '#FFFFFF';
               ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+              // Per-page canvas edits: zoom (crop) + pan + rotation
+              const zoom = Math.max(1, item.zoom || 1);
+              const panX = Math.min(1, Math.max(-1, item.panX || 0));
+              const panY = Math.min(1, Math.max(-1, item.panY || 0));
+              const maxPanX = (canvas.width * (zoom - 1)) / 2;
+              const maxPanY = (canvas.height * (zoom - 1)) / 2;
+
               ctx.save();
-              ctx.translate(canvas.width / 2, canvas.height / 2);
+              ctx.translate(canvas.width / 2 + panX * maxPanX, canvas.height / 2 + panY * maxPanY);
               ctx.rotate((rot * Math.PI) / 180);
+              ctx.scale(zoom, zoom);
               ctx.imageSmoothingEnabled = true;
               ctx.imageSmoothingQuality = 'high';
               ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
@@ -2053,6 +2461,8 @@
         } else if (action === 'rotate') {
           state.images[idx].rotation = (state.images[idx].rotation + 90) % 360;
           renderImageGrid();
+        } else if (action === 'edit') {
+          openImageEditor(id);
         } else if (action === 'move-left' && idx > 0) {
           const tmp = state.images[idx - 1];
           state.images[idx - 1] = state.images[idx];
