@@ -11,10 +11,11 @@
 
   <!-- Monetag site verification / ad network -->
   <meta name="monetag" content="527af25891ada7b35123c65f85ce15cc" />
-  <!-- Monetag ad tag — zone 12406392 (push / in-page / vignette formats). Must stay in <head>. -->
-  <script src="https://3nbf4.com/act/files/tag.min.js?z=12406392" data-cfasync="false" async></script>
-  <!-- Monetag ad tag — zone 12406587 -->
-  <script src="https://5gvci.com/act/files/tag.min.js?z=12406587" data-cfasync="false" async></script>
+  <!--
+    Monetag zones are NOT loaded with the page. Their tags are injected only
+    when the visitor clicks "Convert to PDF" (inside the preparation panel),
+    so nobody sees ads while picking, arranging or editing images.
+  -->
   <link rel="canonical" href="https://pix2pdf-psi.vercel.app/" />
   <link rel="alternate" hreflang="en" href="https://pix2pdf-psi.vercel.app/" />
   <link rel="alternate" hreflang="x-default" href="https://pix2pdf-psi.vercel.app/" />
@@ -264,6 +265,30 @@
       min-height: 90px;
       padding: 20px 0;
     }
+    /* Ad area inside the conversion panel */
+    .ad-convert-slot:has(ins),
+    .ad-convert-slot:has(iframe) {
+      display: flex;
+      justify-content: center;
+      min-height: 96px;
+      margin-top: 6px;
+      padding: 10px 0;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .convert-spinner {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      animation: convert-spin 0.8s linear infinite;
+    }
+    @keyframes convert-spin {
+      to { transform: rotate(360deg); }
+    }
     /* Hide scrollbar cleanly for mobile horizontal pills if needed */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -451,6 +476,30 @@
 
   <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
   <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- ==================== CONVERSION PANEL (progress + sponsored slot) ==================== -->
+  <div id="convert-overlay" class="hidden fixed inset-0 z-[70] bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="convert-overlay-title">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="brand-gradient px-5 py-4 flex items-center gap-3 text-white">
+        <span class="convert-spinner shrink-0" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <p id="convert-overlay-title" class="font-bold text-sm sm:text-base leading-tight">Creating your PDF…</p>
+          <p class="text-[11px] text-white/80">Please keep this tab open</p>
+        </div>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="convert-overlay-bar" class="h-full brand-gradient rounded-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between gap-3 text-[11px] font-semibold text-slate-500">
+          <span id="convert-overlay-text" class="truncate">Preparing your PDF...</span>
+          <span id="convert-overlay-pct">0%</span>
+        </div>
+        <div id="convert-ad-slot" class="ad-slot-shell ad-convert-slot" aria-label="Advertisement"></div>
+        <p class="text-[10px] leading-relaxed text-slate-400 text-center">Sponsored placement shown while your file is prepared. Your images never leave this device.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== PER-PAGE CANVAS EDITOR (MODAL) ==================== -->
   <div id="image-editor-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-sm p-0 sm:p-6 sm:items-center sm:justify-center" role="dialog" aria-modal="true" aria-labelledby="editor-title">
@@ -1493,6 +1542,11 @@
         progressText: document.getElementById('conversion-progress-text'),
         progressPct: document.getElementById('conversion-progress-pct'),
         progressBar: document.getElementById('conversion-progress-bar'),
+        convertOverlay: document.getElementById('convert-overlay'),
+        convertOverlayBar: document.getElementById('convert-overlay-bar'),
+        convertOverlayText: document.getElementById('convert-overlay-text'),
+        convertOverlayPct: document.getElementById('convert-overlay-pct'),
+        convertAdSlot: document.getElementById('convert-ad-slot'),
         resultHeading: document.getElementById('result-heading'),
         resultSummary: document.getElementById('result-summary'),
         statFilename: document.getElementById('stat-filename'),
@@ -2466,6 +2520,43 @@
         els.progressBar.style.width = pct + '%';
         els.progressPct.textContent = pct + '%';
         if (label) els.progressText.textContent = label;
+        if (els.convertOverlayBar) els.convertOverlayBar.style.width = pct + '%';
+        if (els.convertOverlayPct) els.convertOverlayPct.textContent = pct + '%';
+        if (label && els.convertOverlayText) els.convertOverlayText.textContent = label;
+      }
+
+      // Monetag zones load only for the conversion panel — never while the
+      // visitor is adding, sorting or editing images.
+      const CONVERT_AD_TAGS = [
+        'https://3nbf4.com/act/files/tag.min.js?z=12406392',
+        'https://5gvci.com/act/files/tag.min.js?z=12406587'
+      ];
+      let convertAdsLoaded = false;
+
+      function loadConvertAds() {
+        if (convertAdsLoaded || !els.convertAdSlot) return;
+        convertAdsLoaded = true;
+        CONVERT_AD_TAGS.forEach(function (src) {
+          const tag = document.createElement('script');
+          tag.src = src;
+          tag.async = true;
+          tag.setAttribute('data-cfasync', 'false');
+          els.convertAdSlot.appendChild(tag);
+        });
+      }
+
+      function openConvertOverlay() {
+        if (!els.convertOverlay) return;
+        els.convertOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        setProgress(0, 'Preparing your PDF...');
+        loadConvertAds();
+      }
+
+      function closeConvertOverlay() {
+        if (!els.convertOverlay) return;
+        els.convertOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
       }
 
       async function convertImagesToPdf() {
@@ -2480,6 +2571,8 @@
         state.isConverting = true;
         els.convertBtn.disabled = true;
         els.progressWrap.classList.remove('hidden');
+        const overlayOpenedAt = Date.now();
+        openConvertOverlay();
         setProgress(5, 'Initializing precision PDF engine...');
 
         try {
@@ -2553,10 +2646,15 @@
           showToast('Conversion complete! Download started.', 'success');
         } catch (err) {
           console.error(err);
+          closeConvertOverlay();
           showToast('Conversion failed: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
         } finally {
           state.isConverting = false;
           els.convertBtn.disabled = false;
+          // Let the panel stay up a moment so the sponsored slot can fill, then close.
+          const minVisibleMs = 2800;
+          const shownFor = Date.now() - overlayOpenedAt;
+          setTimeout(closeConvertOverlay, Math.max(0, minVisibleMs - shownFor));
           setTimeout(function () {
             els.progressWrap.classList.add('hidden');
             setProgress(0, '');
