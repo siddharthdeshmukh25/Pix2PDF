@@ -2539,7 +2539,9 @@
       }
 
       // Monetag zones load only for the conversion panel — never while the
-      // visitor is adding, sorting or editing images.
+      // visitor is adding, sorting or editing images. The tags go into <head>
+      // (Monetag's documented placement) because a tag parked inside a hidden,
+      // zero-height container is often skipped by the ad renderer.
       const CONVERT_AD_TAGS = [
         'https://3nbf4.com/act/files/tag.min.js?z=12406392',
         'https://5gvci.com/act/files/tag.min.js?z=12406587'
@@ -2547,14 +2549,14 @@
       let convertAdsLoaded = false;
 
       function loadConvertAds() {
-        if (convertAdsLoaded || !els.convertAdSlot) return;
+        if (convertAdsLoaded) return;
         convertAdsLoaded = true;
         CONVERT_AD_TAGS.forEach(function (src) {
           const tag = document.createElement('script');
           tag.src = src;
           tag.async = true;
           tag.setAttribute('data-cfasync', 'false');
-          els.convertAdSlot.appendChild(tag);
+          document.head.appendChild(tag);
         });
       }
 
