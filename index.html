@@ -198,10 +198,10 @@
 
   <!--
     ========================================================================
-    GOOGLE ADSENSE SETUP (FUTURE MONETIZATION)
-    When your site is approved for Google AdSense, paste your publisher
-    script tag right below this comment:
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    MONETAG ADS
+    Site verification meta is above and the Monetag service worker is
+    registered at the end of the page. Optional in-page ad tag (from your
+    Monetag dashboard → Zones): paste it here when you create a zone.
     ========================================================================
   -->
 
@@ -253,14 +253,13 @@
       color: #3730A3;
       box-shadow: 0 0 0 1px #4F46E5;
     }
-    /* AdSense-Ready Container Styling: the empty placeholder bar is hidden,
-       and the slot appears automatically as soon as a real <ins class="adsbygoogle">
-       ad unit is placed inside it. */
+    /* Ad containers stay collapsed until a real ad unit is placed inside them */
     .ad-slot-shell {
       display: none;
       background: transparent;
     }
-    .ad-slot-shell:has(ins.adsbygoogle) {
+    .ad-slot-shell:has(ins),
+    .ad-slot-shell:has(iframe) {
       display: flex;
       min-height: 90px;
       padding: 20px 0;
@@ -871,20 +870,12 @@
       </section>
 
       <!-- =========================================================
-           ADSENSE SLOT 1: TOP RESPONSIVE LEADERBOARD (728x90 / Fluid)
-           Policy-safe spacing below interactive tool to avoid accidental clicks
+           AD SLOT 1: TOP LEADERBOARD (Monetag / network tag)
+           Collapsed until an ad unit is placed inside
            ========================================================= -->
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="ad-slot-shell rounded-2xl mx-auto" aria-label="Advertisement Space">
-          <!-- Hidden until a real ad unit is added. Paste your AdSense unit here:
-               <ins class="adsbygoogle"
-                    style="display:block"
-                    data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-                    data-ad-slot="0000000000"
-                    data-ad-format="auto"
-                    data-full-width-responsive="true"></ins>
-               <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-          -->
+          <!-- Hidden until a real ad unit is added. Paste your Monetag zone ad tag here. -->
         </div>
       </div>
 
@@ -1081,19 +1072,12 @@
       </section>
 
       <!-- =========================================================
-           ADSENSE SLOT 2: IN-CONTENT RESPONSIVE DISPLAY AD
+           AD SLOT 2: IN-CONTENT DISPLAY AD (Monetag / network tag)
+           Collapsed until an ad unit is placed inside
            ========================================================= -->
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="ad-slot-shell rounded-2xl mx-auto" aria-label="Advertisement Space">
-          <!-- Hidden until a real ad unit is added. Paste your in-article AdSense unit here:
-               <ins class="adsbygoogle"
-                    style="display:block"
-                    data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-                    data-ad-slot="0000000000"
-                    data-ad-format="auto"
-                    data-full-width-responsive="true"></ins>
-               <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-          -->
+          <!-- Hidden until a real ad unit is added. Paste your Monetag in-page ad tag here. -->
         </div>
       </div>
 
@@ -1218,7 +1202,7 @@
     </div>
 
     <!-- =========================================================
-         PAGE 3: PRIVACY POLICY (AdSense-Ready)
+         PAGE 3: PRIVACY POLICY (Ad-Supported)
          ========================================================= -->
     <div id="page-privacy-policy" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-12 shadow-xs">
@@ -1240,12 +1224,12 @@
             The only information that ever leaves your device is what you choose to type into our <strong>Contact Us</strong> form (your name, email address, subject and message). That message is delivered to our inbox by email so we can reply to you; images you convert are never attached to it or uploaded anywhere.
           </p>
 
-          <h2 class="text-lg font-bold text-slate-900 pt-2">2. Cookies &amp; Advertising (Google AdSense)</h2>
+          <h2 class="text-lg font-bold text-slate-900 pt-2">2. Cookies &amp; Advertising (Monetag and Partners)</h2>
           <p>
-            To keep Pix2PDF free for everyone, we may display advertisements served by third-party ad networks such as <strong>Google AdSense</strong>. Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.
+            To keep Pix2PDF free for everyone, we display advertisements through <strong>Monetag</strong> and its advertising partners. These partners may use cookies, local storage, device identifiers and similar technologies to measure ad performance and to show relevant ads based on your visits to this website or other websites.
           </p>
           <p>
-            Users may opt out of personalized advertising by visiting Google Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">adssettings.google.com</a>) or by managing cookie preferences in their browser settings.
+            Monetag may deliver push notifications, in-page ads, vignette or interstitial ads. You can turn off browser notifications at any time from your browser's site settings, and you can limit or block personalised advertising through your browser's cookie and privacy settings. Blocking ads does not affect the PDF converter, which always works for free.
           </p>
 
           <h2 class="text-lg font-bold text-slate-900 pt-2">3. Analytics &amp; Log Information</h2>
@@ -1419,7 +1403,7 @@
           </ul>
         </div>
 
-        <!-- Legal & Policy Links (Essential for SEO & AdSense) -->
+        <!-- Legal & Policy Links (Essential for SEO & Trust) -->
         <div>
           <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3.5">Legal &amp; Support</h3>
           <ul class="space-y-2 text-sm">

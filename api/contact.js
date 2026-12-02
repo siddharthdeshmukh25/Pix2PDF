@@ -3,7 +3,32 @@ const nodemailer = require('nodemailer');
 // Very small in-memory throttle (per warm serverless instance).
 const hits = new Map();
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+const MAX_PER_WINDOW = 3;
+
+// Hard daily ceiling so a bot can never flood the inbox (default 10 / day).
+const DAILY_LIMIT = Math.max(1, Number(process.env.DAILY_EMAIL_LIMIT || 10));
+let dailyUsage = { day: '', count: 0 };
+
+function todayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function rollDailyUsage() {
+  const day = todayKey();
+  if (dailyUsage.day !== day) {
+    dailyUsage = { day: day, count: 0 };
+  }
+}
+
+function isDailyLimitReached() {
+  rollDailyUsage();
+  return dailyUsage.count >= DAILY_LIMIT;
+}
+
+function recordDailySend() {
+  rollDailyUsage();
+  dailyUsage.count += 1;
+}
 
 function isRateLimited(ip) {
   const now = Date.now();
@@ -76,6 +101,13 @@ module.exports = async function handler(req, res) {
     return res.status(429).json({ ok: false, error: 'Too many messages. Please try again in a few minutes.' });
   }
 
+  if (isDailyLimitReached()) {
+    return res.status(429).json({
+      ok: false,
+      error: 'Today\'s limit of ' + DAILY_LIMIT + ' messages has been reached. Please try again tomorrow.'
+    });
+  }
+
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   const to = process.env.CONTACT_TO || user;
@@ -125,6 +157,7 @@ module.exports = async function handler(req, res) {
       text: textBody,
       html: htmlBody
     });
+    recordDailySend();
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('Contact email failed:', err && err.message);
