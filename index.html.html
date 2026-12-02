@@ -12,10 +12,11 @@
   <!-- Monetag site verification / ad network -->
   <meta name="monetag" content="527af25891ada7b35123c65f85ce15cc" />
   <!--
-    Monetag is NOT loaded with the page. Ad tags are injected only after the
-    visitor clicks "Create PDF", and they render inside the conversion panel.
-    Nothing loads while picking, sorting or editing images (no redirects).
+    Monetag auto ads (zone 319440) run site-wide. Their click-under/redirect
+    is shielded off the app's own controls (Add images, Create PDF, cards,
+    download) so those buttons never open an ad. See shieldAdClicks() below.
   -->
+  <script src="https://quge5.com/88/tag.min.js" data-zone="319440" async data-cfasync="false"></script>
   <link rel="canonical" href="https://pix2pdf-psi.vercel.app/" />
   <link rel="alternate" hreflang="en" href="https://pix2pdf-psi.vercel.app/" />
   <link rel="alternate" hreflang="x-default" href="https://pix2pdf-psi.vercel.app/" />
@@ -2543,7 +2544,6 @@
       // (Monetag's documented placement) because a tag parked inside a hidden,
       // zero-height container is often skipped by the ad renderer.
       const CONVERT_AD_TAGS = [
-        { src: 'https://quge5.com/88/tag.min.js', zone: '319440' },
         { src: 'https://3nbf4.com/act/files/tag.min.js?z=12406392' },
         { src: 'https://5gvci.com/act/files/tag.min.js?z=12406587' }
       ];
@@ -2770,6 +2770,27 @@
 
       bindDropzone(els.heroDropzone);
       bindDropzone(els.workspaceDropzone);
+
+      // Monetag runs site-wide (auto ads). Its click-under/redirect must never
+      // fire on the controls people actually use, so stop those clicks from
+      // bubbling up to the ad script's document-level listener.
+      function shieldAdClicks(el) {
+        if (!el) return;
+        ['click', 'pointerdown', 'mousedown', 'touchstart'].forEach(function (evt) {
+          el.addEventListener(evt, function (e) {
+            e.stopPropagation();
+          }, false);
+        });
+      }
+      [
+        els.heroSelectBtn,   // "Select images"
+        els.heroDropzone,    // tapped hero drop area
+        els.addMoreBtn,      // "Add more"
+        els.convertBtn,      // "Create PDF"
+        els.fileInput,
+        els.clearAllBtn,
+        document.getElementById('download-result-btn')
+      ].forEach(shieldAdClicks);
 
       // Delegated Image Card Actions (Move, Rotate, Delete)
       els.imageGrid.addEventListener('click', function (e) {
