@@ -282,7 +282,11 @@
     .drag-handle:active {
       cursor: grabbing;
     }
-    .image-card .preview-page img {
+    #image-grid .preview-frame {
+      height: 178px;
+    }
+    .preview-canvas {
+      display: block;
       pointer-events: none;
     }
     .image-card.drag-over {
@@ -377,12 +381,9 @@
         width: 13px;
         height: 13px;
       }
-      .image-card .preview-frame {
-        padding: 5px;
-        min-height: 96px;
-      }
-      .image-card .preview-page {
-        max-width: 100%;
+      #image-grid.image-grid .preview-frame {
+        height: 112px;
+        padding: 4px 6px;
       }
       .image-card .card-meta {
         padding: 4px 6px;
@@ -474,12 +475,24 @@
 
       <!-- Controls -->
       <div class="border-t border-slate-100 p-3.5 sm:p-5 space-y-4">
-        <div class="flex items-center justify-center gap-2">
+        <div>
+          <label for="editor-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Image Name</label>
+          <input id="editor-name" type="text" maxlength="140" placeholder="image-name.jpg" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20" />
+          <p id="editor-info" class="mt-1.5 text-[11px] text-slate-500"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
           <button id="editor-rotate-left" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Left
           </button>
           <button id="editor-rotate-right" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors">
             <i data-lucide="rotate-cw" class="w-4 h-4"></i> Right
+          </button>
+          <button id="editor-flip-h" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors">
+            <i data-lucide="flip-horizontal" class="w-4 h-4"></i> Flip H
+          </button>
+          <button id="editor-flip-v" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors">
+            <i data-lucide="flip-vertical" class="w-4 h-4"></i> Flip V
           </button>
           <button id="editor-reset" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i> Reset
@@ -491,7 +504,15 @@
             <label for="editor-zoom" class="text-xs font-bold uppercase tracking-wider text-slate-600">Zoom / Crop</label>
             <span id="editor-zoom-label" class="text-xs font-semibold text-brand-700">100%</span>
           </div>
-          <input id="editor-zoom" type="range" min="1" max="3" step="0.05" value="1" class="editor-zoom" aria-label="Zoom and crop percentage" />
+          <div class="flex items-center gap-2">
+            <button id="editor-zoom-out" type="button" aria-label="Zoom out" class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors">
+              <i data-lucide="minus" class="w-4 h-4"></i>
+            </button>
+            <input id="editor-zoom" type="range" min="1" max="3" step="0.05" value="1" class="editor-zoom flex-1" aria-label="Zoom and crop percentage" />
+            <button id="editor-zoom-in" type="button" aria-label="Zoom in" class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
 
         <div class="flex items-center gap-2.5">
@@ -1457,8 +1478,14 @@
         editorCanvas: document.getElementById('editor-canvas'),
         editorZoom: document.getElementById('editor-zoom'),
         editorZoomLabel: document.getElementById('editor-zoom-label'),
+        editorZoomIn: document.getElementById('editor-zoom-in'),
+        editorZoomOut: document.getElementById('editor-zoom-out'),
         editorRotateLeft: document.getElementById('editor-rotate-left'),
         editorRotateRight: document.getElementById('editor-rotate-right'),
+        editorFlipH: document.getElementById('editor-flip-h'),
+        editorFlipV: document.getElementById('editor-flip-v'),
+        editorName: document.getElementById('editor-name'),
+        editorInfo: document.getElementById('editor-info'),
         editorReset: document.getElementById('editor-reset'),
         editorDelete: document.getElementById('editor-delete'),
         editorDone: document.getElementById('editor-done'),
@@ -1682,7 +1709,9 @@
               rotation: 0,
               zoom: 1,
               panX: 0,
-              panY: 0
+              panY: 0,
+              flipX: false,
+              flipY: false
             });
           };
           img.onerror = function () {
@@ -1733,17 +1762,153 @@
       }
 
       // -------------------- RENDER WORKSPACE GRID --------------------
-      function getMarginPreviewPadding() {
-        if (state.margin === 'small') return 'p-3';
-        if (state.margin === 'big') return 'p-6';
-        return 'p-0';
+      const previewImageCache = {};
+
+      function getRotatedDims(item) {
+        const rot = ((item.rotation % 360) + 360) % 360;
+        const odd = (rot === 90 || rot === 270);
+        return { w: odd ? item.height : item.width, h: odd ? item.width : item.height };
       }
 
-      function getPreviewAspectClass() {
-        if (state.pageSize === 'fit') return 'aspect-[4/3]';
-        if (state.orientation === 'landscape') return 'aspect-[297/210]';
-        return 'aspect-[210/297]';
+      // Same physical page maths the PDF engine uses, so previews match output
+      function getPageMetricsFor(item) {
+        const marginMm = state.margin === 'small' ? 10 : state.margin === 'big' ? 22 : 0;
+        const dims = getRotatedDims(item);
+        if (state.pageSize === 'fit') {
+          const wmm = (dims.w * 25.4) / 96;
+          const hmm = (dims.h * 25.4) / 96;
+          return { pageW: wmm + marginMm * 2, pageH: hmm + marginMm * 2, marginMm: marginMm };
+        }
+        const base = state.pageSize === 'letter' ? { w: 215.9, h: 279.4 } : { w: 210, h: 297 };
+        const land = state.orientation === 'landscape';
+        return {
+          pageW: land ? base.h : base.w,
+          pageH: land ? base.w : base.h,
+          marginMm: marginMm
+        };
       }
+
+      function drawImageCrop(ctx, img, transform, x, y, w, h) {
+        const rot = ((transform.rotation % 360) + 360) % 360;
+        const odd = (rot === 90 || rot === 270);
+        const zoom = Math.max(1, transform.zoom || 1);
+        const baseW = odd ? h : w;
+        const baseH = odd ? w : h;
+        const maxX = (w * (zoom - 1)) / 2;
+        const maxY = (h * (zoom - 1)) / 2;
+        const offX = clampValue(transform.panX || 0, -1, 1) * maxX;
+        const offY = clampValue(transform.panY || 0, -1, 1) * maxY;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        ctx.translate(x + w / 2 + offX, y + h / 2 + offY);
+        ctx.rotate((rot * Math.PI) / 180);
+        ctx.scale(zoom, zoom);
+        if (transform.flipX) ctx.scale(-1, 1);
+        if (transform.flipY) ctx.scale(1, -1);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, -baseW / 2, -baseH / 2, baseW, baseH);
+        ctx.restore();
+      }
+
+      function drawPagePreview(ctx, item, img, cw, ch) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, cw, ch);
+        if (!img || !img.naturalWidth) return;
+
+        const metrics = getPageMetricsFor(item);
+        const scale = Math.min(cw / metrics.pageW, ch / metrics.pageH);
+        const pageW = metrics.pageW * scale;
+        const pageH = metrics.pageH * scale;
+        const pageX = (cw - pageW) / 2;
+        const pageY = (ch - pageH) / 2;
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(pageX, pageY, pageW, pageH);
+
+        const margin = metrics.marginMm * scale;
+        const availW = Math.max(1, pageW - margin * 2);
+        const availH = Math.max(1, pageH - margin * 2);
+        const dims = getRotatedDims(item);
+        const ar = dims.w / dims.h;
+        let iw = availW;
+        let ih = iw / ar;
+        if (ih > availH) {
+          ih = availH;
+          iw = ih * ar;
+        }
+
+        drawImageCrop(ctx, img, item, pageX + margin + (availW - iw) / 2, pageY + margin + (availH - ih) / 2, iw, ih);
+
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(pageX + 0.5, pageY + 0.5, Math.max(1, pageW - 1), Math.max(1, pageH - 1));
+      }
+
+      function getPreviewImage(item, onReady) {
+        let img = previewImageCache[item.id];
+        if (!img) {
+          img = new Image();
+          img.src = item.url;
+          previewImageCache[item.id] = img;
+        }
+        // Only wait for the load event when the bitmap is not ready yet.
+        // (Calling back for an already-loaded image would re-enter this function.)
+        if (onReady && !(img.complete && img.naturalWidth)) {
+          img.addEventListener('load', onReady, { once: true });
+        }
+        return img;
+      }
+
+      function paintCardPreview(card, item) {
+        if (!card || !item) return;
+        const canvas = card.querySelector('.preview-canvas');
+        if (!canvas) return;
+        const frame = canvas.parentElement;
+        if (!frame) return;
+
+        const frameStyle = getComputedStyle(frame);
+        const innerW = Math.max(24, frame.clientWidth - parseFloat(frameStyle.paddingLeft) - parseFloat(frameStyle.paddingRight));
+        const innerH = Math.max(24, frame.clientHeight - parseFloat(frameStyle.paddingTop) - parseFloat(frameStyle.paddingBottom));
+
+        const metrics = getPageMetricsFor(item);
+        const pageAr = metrics.pageW / metrics.pageH;
+        let cssW = innerW;
+        let cssH = cssW / pageAr;
+        if (cssH > innerH) {
+          cssH = innerH;
+          cssW = cssH * pageAr;
+        }
+
+        canvas.style.width = Math.round(cssW) + 'px';
+        canvas.style.height = Math.round(cssH) + 'px';
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.max(1, Math.round(cssW * dpr));
+        canvas.height = Math.max(1, Math.round(cssH * dpr));
+
+        const ctx = canvas.getContext('2d');
+        const img = getPreviewImage(item, function () { paintCardPreview(card, item); });
+        if (img && img.complete && img.naturalWidth) {
+          drawPagePreview(ctx, item, img, canvas.width, canvas.height);
+        } else {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function paintAllPreviews() {
+        els.imageGrid.querySelectorAll('.image-card').forEach(function (card) {
+          const id = card.getAttribute('data-id');
+          const item = state.images.find(function (i) { return i.id === id; });
+          paintCardPreview(card, item);
+        });
+      }
+
 
       function renderImageGrid() {
         els.imageCountBadge.textContent = String(state.images.length);
@@ -1752,9 +1917,6 @@
           updateStage('upload');
           return;
         }
-
-        const padClass = getMarginPreviewPadding();
-        const aspectClass = getPreviewAspectClass();
 
         els.imageGrid.innerHTML = state.images.map(function (item, idx) {
           const isRotatedOdd = (item.rotation % 180) !== 0;
@@ -1792,11 +1954,9 @@
                 '</div>' +
               '</div>' +
 
-              '<!-- Visual Page Preview Frame -->' +
-              '<div class="preview-frame p-3 sm:p-3.5 bg-slate-100/80 flex items-center justify-center flex-1 min-h-[150px] sm:min-h-[165px]">' +
-                '<div class="preview-page w-full max-w-[150px] ' + aspectClass + ' bg-white shadow-sm border border-slate-200 rounded-sm overflow-hidden flex items-center justify-center transition-all duration-200 ' + padClass + '">' +
-                  '<img src="' + item.url + '" alt="' + escapeHtml(item.name) + '" class="max-w-full max-h-full object-contain transition-transform duration-200" style="transform: rotate(' + item.rotation + 'deg) scale(' + Math.max(1, item.zoom || 1) + ') translate(' + ((item.panX || 0) * 100).toFixed(1) + '%, ' + ((item.panY || 0) * 100).toFixed(1) + '%);" />' +
-                '</div>' +
+              '<!-- Exact page preview, drawn the same way the PDF is generated -->' +
+              '<div class="preview-frame px-2 py-2.5 bg-slate-100/80 flex items-center justify-center">' +
+                '<canvas class="preview-canvas bg-white shadow-sm border border-slate-200 rounded-sm" data-preview-id="' + item.id + '" role="img" aria-label="Preview of ' + escapeHtml(item.name) + '"></canvas>' +
               '</div>' +
 
               '<!-- Footer: Filename & Resolution -->' +
@@ -1809,6 +1969,7 @@
         }).join('');
 
         attachDragHandlers();
+        paintAllPreviews();
         refreshIcons();
       }
 
@@ -1907,7 +2068,9 @@
         rotation: 0,
         zoom: 1,
         panX: 0,
-        panY: 0
+        panY: 0,
+        flipX: false,
+        flipY: false
       };
       let editorDrag = null;
 
@@ -1954,29 +2117,39 @@
         ctx.fillRect(0, 0, cw, ch);
         if (!img || cw < 2 || ch < 2) return;
 
-        const rot = ((editorState.rotation % 360) + 360) % 360;
-        const isOdd = (rot === 90 || rot === 270);
-        const drawW = isOdd ? ch : cw;
-        const drawH = isOdd ? cw : ch;
-        const zoom = Math.max(1, editorState.zoom);
-        const maxX = (cw * (zoom - 1)) / 2;
-        const maxY = (ch * (zoom - 1)) / 2;
-        const offX = (editorState.panX || 0) * maxX;
-        const offY = (editorState.panY || 0) * maxY;
-
-        ctx.save();
-        ctx.translate(cw / 2 + offX, ch / 2 + offY);
-        ctx.rotate((rot * Math.PI) / 180);
-        ctx.scale(zoom, zoom);
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-        ctx.restore();
+        // Exact same crop maths as the card preview and the exported PDF
+        drawImageCrop(ctx, img, editorState, 0, 0, cw, ch);
       }
 
       function syncEditorControls() {
         els.editorZoom.value = String(editorState.zoom);
         els.editorZoomLabel.textContent = Math.round(editorState.zoom * 100) + '%';
+        els.editorFlipH.classList.toggle('bg-brand-100', !!editorState.flipX);
+        els.editorFlipH.classList.toggle('text-brand-700', !!editorState.flipX);
+        els.editorFlipV.classList.toggle('bg-brand-100', !!editorState.flipY);
+        els.editorFlipV.classList.toggle('text-brand-700', !!editorState.flipY);
+      }
+
+      function updateEditorInfo() {
+        const item = editorState.item;
+        if (!item) return;
+        const rot = ((editorState.rotation % 360) + 360) % 360;
+        const odd = (rot === 90 || rot === 270);
+        const w = odd ? item.height : item.width;
+        const h = odd ? item.width : item.height;
+        const type = item.file && item.file.type ? item.file.type.replace('image/', '').toUpperCase() : 'IMAGE';
+        els.editorInfo.textContent = w + ' × ' + h + ' px · ' + type + ' · ' + Math.round(editorState.zoom * 100) + '% zoom';
+      }
+
+      function setEditorZoom(value) {
+        editorState.zoom = clampValue(Math.round(value * 100) / 100, 1, 3);
+        if (editorState.zoom === 1) {
+          editorState.panX = 0;
+          editorState.panY = 0;
+        }
+        syncEditorControls();
+        updateEditorInfo();
+        drawEditorCanvas();
       }
 
       function openImageEditor(id) {
@@ -1990,10 +2163,14 @@
         editorState.zoom = Math.max(1, item.zoom || 1);
         editorState.panX = item.panX || 0;
         editorState.panY = item.panY || 0;
+        editorState.flipX = !!item.flipX;
+        editorState.flipY = !!item.flipY;
 
         const idx = state.images.findIndex(function (i) { return i.id === id; });
         els.editorTitle.textContent = 'Edit Page ' + (idx + 1);
+        els.editorName.value = item.name;
         syncEditorControls();
+        updateEditorInfo();
 
         els.editorModal.classList.remove('hidden');
         els.editorModal.classList.add('flex');
@@ -2029,6 +2206,10 @@
           item.zoom = editorState.zoom;
           item.panX = editorState.panX;
           item.panY = editorState.panY;
+          item.flipX = editorState.flipX;
+          item.flipY = editorState.flipY;
+          const newName = (els.editorName.value || '').trim();
+          if (newName) item.name = newName.slice(0, 140);
         }
         closeImageEditor();
         renderImageGrid();
@@ -2037,6 +2218,7 @@
       function rotateEditorImage(delta) {
         editorState.rotation = (editorState.rotation + delta + 360) % 360;
         editorCanvasSize();
+        updateEditorInfo();
       }
 
       // Canvas panning (drag the photo inside the page)
@@ -2079,25 +2261,43 @@
       els.editorCanvas.addEventListener('pointercancel', endEditorPan);
 
       els.editorZoom.addEventListener('input', function (e) {
-        editorState.zoom = clampValue(parseFloat(e.target.value) || 1, 1, 3);
-        if (editorState.zoom === 1) {
-          editorState.panX = 0;
-          editorState.panY = 0;
-        }
-        els.editorZoomLabel.textContent = Math.round(editorState.zoom * 100) + '%';
-        drawEditorCanvas();
+        setEditorZoom(parseFloat(e.target.value) || 1);
+      });
+
+      els.editorZoomIn.addEventListener('click', function () {
+        setEditorZoom(editorState.zoom + 0.1);
+      });
+      els.editorZoomOut.addEventListener('click', function () {
+        setEditorZoom(editorState.zoom - 0.1);
       });
 
       els.editorRotateLeft.addEventListener('click', function () { rotateEditorImage(-90); });
       els.editorRotateRight.addEventListener('click', function () { rotateEditorImage(90); });
+
+      els.editorFlipH.addEventListener('click', function () {
+        editorState.flipX = !editorState.flipX;
+        syncEditorControls();
+        drawEditorCanvas();
+        showToast(editorState.flipX ? 'Flipped horizontally' : 'Horizontal flip removed', 'info');
+      });
+
+      els.editorFlipV.addEventListener('click', function () {
+        editorState.flipY = !editorState.flipY;
+        syncEditorControls();
+        drawEditorCanvas();
+        showToast(editorState.flipY ? 'Flipped vertically' : 'Vertical flip removed', 'info');
+      });
 
       els.editorReset.addEventListener('click', function () {
         editorState.rotation = 0;
         editorState.zoom = 1;
         editorState.panX = 0;
         editorState.panY = 0;
+        editorState.flipX = false;
+        editorState.flipY = false;
         syncEditorControls();
         editorCanvasSize();
+        updateEditorInfo();
         showToast('Page reset', 'info');
       });
 
@@ -2124,8 +2324,11 @@
         if (e.key === 'Escape' && !els.editorModal.classList.contains('hidden')) closeImageEditor();
       });
 
+      let previewResizeTimer = null;
       window.addEventListener('resize', function () {
         if (editorState.img && !els.editorModal.classList.contains('hidden')) editorCanvasSize();
+        clearTimeout(previewResizeTimer);
+        previewResizeTimer = setTimeout(paintAllPreviews, 150);
       });
 
       // -------------------- OPTIONS UI SYNC --------------------
@@ -2188,6 +2391,8 @@
               ctx.translate(canvas.width / 2 + panX * maxPanX, canvas.height / 2 + panY * maxPanY);
               ctx.rotate((rot * Math.PI) / 180);
               ctx.scale(zoom, zoom);
+              if (item.flipX) ctx.scale(-1, 1);
+              if (item.flipY) ctx.scale(1, -1);
               ctx.imageSmoothingEnabled = true;
               ctx.imageSmoothingQuality = 'high';
               ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
