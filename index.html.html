@@ -24,6 +24,14 @@
   <meta name="twitter:site" content="@pix2pdf" />
   <meta name="twitter:creator" content="@pix2pdf" />
   <meta name="theme-color" content="#4F46E5" />
+
+  <!-- Installable app (PWA): manifest + home-screen metadata -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="application-name" content="Pix2PDF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pix2PDF" />
   <!-- Inline SVG Favicon (works instantly everywhere) + Deploy Icon Links -->
   <link rel="apple-touch-icon" href="https://pix2pdf-psi.vercel.app/logo-512.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="https://pix2pdf-psi.vercel.app/logo-512.png" />
@@ -455,6 +463,10 @@
 
         <!-- Right CTA & Mobile Menu Button -->
         <div class="flex items-center gap-2.5">
+          <button id="install-app-btn" type="button" style="display: none" aria-label="Install Pix2PDF app" class="items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold hover:bg-brand-100 transition-colors">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Install app</span>
+          </button>
           <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none">
             <i data-lucide="menu" class="w-6 h-6"></i>
           </button>
@@ -1561,6 +1573,7 @@
         quickMarginsBtn: document.getElementById('quick-margins-btn'),
         quickCompressBtn: document.getElementById('quick-compress-btn'),
         quickNewBtn: document.getElementById('quick-new-btn'),
+        installAppBtn: document.getElementById('install-app-btn'),
         mobileMenuBtn: document.getElementById('mobile-menu-btn'),
         mobileMenu: document.getElementById('mobile-menu'),
         toastContainer: document.getElementById('toast-container'),
@@ -2942,6 +2955,55 @@
             icon.classList.add('rotate-180');
           }
         });
+      });
+
+      // Installable app (PWA): Chrome/Edge show "Install app" once the manifest
+      // and the service worker are in place; Safari needs the manual share step.
+      const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      let deferredInstallPrompt = null;
+
+      function showInstallButton() {
+        if (els.installAppBtn && !isStandaloneApp) els.installAppBtn.style.display = 'inline-flex';
+      }
+
+      if (isStandaloneApp && els.installAppBtn) {
+        els.installAppBtn.style.display = 'none';
+      } else if (isIosDevice) {
+        showInstallButton();
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        showInstallButton();
+      });
+
+      if (els.installAppBtn) {
+        els.installAppBtn.addEventListener('click', function () {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const pending = deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (pending && typeof pending.then === 'function') {
+              pending.then(function (choice) {
+                if (choice && choice.outcome === 'accepted') {
+                  showToast('Installing Pix2PDF…', 'success');
+                } else {
+                  els.installAppBtn.style.display = 'none';
+                }
+              });
+            }
+          } else if (isIosDevice) {
+            showToast('Tap Share, then "Add to Home Screen" to install Pix2PDF.', 'info');
+          }
+        });
+      }
+
+      window.addEventListener('appinstalled', function () {
+        deferredInstallPrompt = null;
+        if (els.installAppBtn) els.installAppBtn.style.display = 'none';
+        showToast('Pix2PDF installed on your device', 'success');
       });
 
       // Navigation & Mobile Menu
