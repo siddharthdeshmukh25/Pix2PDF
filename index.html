@@ -8,6 +8,12 @@
   <meta name="keywords" content="image to pdf, jpg to pdf, png to pdf, convert image to pdf online, merge images to pdf, free pdf maker, accurate pdf converter, mobile image to pdf" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Pix2PDF" />
+
+  <!-- Monetag site verification / ad network -->
+  <meta name="monetag" content="527af25891ada7b35123c65f85ce15cc" />
+  <!-- Monetag in-page / vignette zone tag (Monetag dashboard → Sites → Zones) yahan paste karo:
+       <script src="https://libtl.com/sdk.js" data-zone="YOUR_ZONE_ID" data-sdk="show_YOUR_ZONE_ID"></script>
+  -->
   <link rel="canonical" href="https://pix2pdf-psi.vercel.app/" />
   <link rel="alternate" hreflang="en" href="https://pix2pdf-psi.vercel.app/" />
   <link rel="alternate" hreflang="x-default" href="https://pix2pdf-psi.vercel.app/" />
@@ -2730,6 +2736,17 @@
       syncRouteFromHash();
       refreshIcons();
     })();
+  </script>
+
+  <!-- Monetag ads service worker (push / on-click ad delivery) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {
+          /* ad worker blocked or offline — the site keeps working normally */
+        });
+      });
+    }
   </script>
 </body>
 </html>
