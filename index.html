@@ -11,9 +11,8 @@
 
   <!-- Monetag site verification / ad network -->
   <meta name="monetag" content="527af25891ada7b35123c65f85ce15cc" />
-  <!-- Monetag in-page / vignette zone tag (Monetag dashboard → Sites → Zones) yahan paste karo:
-       <script src="https://libtl.com/sdk.js" data-zone="YOUR_ZONE_ID" data-sdk="show_YOUR_ZONE_ID"></script>
-  -->
+  <!-- Monetag ad tag — zone 12406392 (push / in-page / vignette formats). Must stay in <head>. -->
+  <script src="https://3nbf4.com/act/files/tag.min.js?z=12406392" data-cfasync="false" async></script>
   <link rel="canonical" href="https://pix2pdf-psi.vercel.app/" />
   <link rel="alternate" hreflang="en" href="https://pix2pdf-psi.vercel.app/" />
   <link rel="alternate" hreflang="x-default" href="https://pix2pdf-psi.vercel.app/" />
@@ -199,9 +198,8 @@
   <!--
     ========================================================================
     MONETAG ADS
-    Site verification meta is above and the Monetag service worker is
-    registered at the end of the page. Optional in-page ad tag (from your
-    Monetag dashboard → Zones): paste it here when you create a zone.
+    Site verification meta + zone ad tag are in <head> above. The matching
+    sw.js service worker is registered at the end of the page.
     ========================================================================
   -->
 
