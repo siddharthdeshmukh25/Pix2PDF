@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pix2PDF — Free Online Image to PDF Converter (Fast, Accurate &amp; Private)</title>
+  <meta name="description" content="Convert JPG, PNG, WebP, and BMP images to high-accuracy PDF files in seconds. Adjust page orientation, A4 or US Letter size, margins, and image order right in your browser. 100% free and private." />
+  <meta name="keywords" content="image to pdf, jpg to pdf, png to pdf, convert image to pdf online, merge images to pdf, free pdf maker, accurate pdf converter, mobile image to pdf" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pix2PDF" />
+  <link rel="canonical" href="https://pix2pdf.com/" />
+
+  <!--
+    ========================================================================
+    BEFORE GOING LIVE: Replace "https://pix2pdf.com" below (and in sitemap.xml
+    & robots.txt) with your actual live domain (e.g. https://mysite.netlify.app
+    or https://yourcustomdomain.com) so WhatsApp/Google show your OG image!
+    ========================================================================
+  -->
+  <meta name="theme-color" content="#4F46E5" />
+  <!-- Inline SVG Favicon (works instantly everywhere) + Deploy Icon Links -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%236D28D9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 14h16l10 10v26a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z' fill='%23ffffff'/%3E%3Crect x='23' y='30' width='18' height='14' rx='2.5' fill='%2310B981'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / WhatsApp / Facebook / LinkedIn Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://pix2pdf.com/" />
+  <meta property="og:site_name" content="Pix2PDF" />
+  <meta property="og:title" content="Pix2PDF — Free Online Image to PDF Converter" />
+  <meta property="og:description" content="Turn multiple JPG, PNG, and WebP photos into crisp, print-accurate PDF documents directly in your browser. No uploads, no watermarks." />
+  <meta property="og:image" content="https://pix2pdf.com/og-image.png" />
+  <meta property="og:image:secure_url" content="https://pix2pdf.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pix2PDF — Convert multiple images into a high-accuracy PDF document" />
+
+  <!-- Twitter / X Large Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://pix2pdf.com/" />
+  <meta name="twitter:title" content="Pix2PDF — Free Online Image to PDF Converter" />
+  <meta name="twitter:description" content="Convert multiple images to PDF with exact aspect ratio, A4/US Letter sizing, custom margins, and instant browser-based privacy." />
+  <meta name="twitter:image" content="https://pix2pdf.com/og-image.png" />
+  <meta name="twitter:image:alt" content="Pix2PDF Online Image to PDF Converter" />
+
+  <!-- Structured Data (JSON-LD) for Google Rich Results, Site Logo & SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Pix2PDF",
+        "url": "https://pix2pdf.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://pix2pdf.com/logo-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      {
+        "@type": "WebSite",
+        "name": "Pix2PDF",
+        "url": "https://pix2pdf.com/",
+        "description": "Free online Image to PDF converter for mobile and desktop."
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Pix2PDF",
+        "url": "https://pix2pdf.com/",
+        "image": "https://pix2pdf.com/og-image.png",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based Image to PDF converter supporting multiple JPG, PNG, WebP, and BMP files with accurate page sizing, orientation, margins, and drag-and-drop ordering."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Convert Images to PDF Online with Pix2PDF",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Select your images",
+            "text": "Click Select Images or drag and drop multiple JPG, PNG, WebP, or BMP files from your phone or computer."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Arrange and customize layout",
+            "text": "Reorder pages, rotate images, and choose Portrait or Landscape orientation, A4, US Letter, or Fit page size, and your preferred margin."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Convert and download PDF",
+            "text": "Click Convert to PDF to generate a crisp, aspect-ratio-accurate PDF locally in your browser and download it immediately."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded to a server when converting to PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pix2PDF processes every image 100% locally inside your web browser. Your files never leave your device, making it safe for IDs, receipts, notes, and personal documents."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my images get stretched or lose quality in the PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pix2PDF preserves each image's exact aspect ratio and renders at high resolution with a pure white canvas backdrop for transparent PNGs so text and photos remain sharp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert multiple images into one single PDF on mobile?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can select multiple images at once from Android, iOS, Windows, or Mac, reorder them, and merge them into a single PDF or export them as individual PDFs in a ZIP archive."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Font: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (v3.4.17) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              200: '#C7D2FE',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA',
+              800: '#3730A3',
+            },
+            mint: {
+              50: '#ECFDF5',
+              500: '#10B981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- PDF & ZIP Generation Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!--
+    ========================================================================
+    GOOGLE ADSENSE SETUP (FUTURE MONETIZATION)
+    When your site is approved for Google AdSense, paste your publisher
+    script tag right below this comment:
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    ========================================================================
+  -->
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .brand-gradient {
+      background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 100%);
+    }
+    .brand-gradient:hover {
+      background: linear-gradient(135deg, #4338CA 0%, #5B21B6 100%);
+    }
+    .hero-mesh {
+      background-color: #F8FAFC;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.10) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(109, 40, 217, 0.06) 0px, transparent 55%);
+    }
+    .dropzone-active {
+      border-color: #4F46E5 !important;
+      background-color: #EEF2FF !important;
+      transform: scale(1.01);
+    }
+    .image-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.97);
+    }
+    .image-card.drag-over {
+      border-color: #4F46E5 !important;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .option-card.active {
+      border-color: #4F46E5;
+      background-color: #EEF2FF;
+      color: #3730A3;
+      box-shadow: 0 0 0 1px #4F46E5;
+    }
+    /* AdSense-Ready Container Styling (Policy-compliant spacing, zero CLS) */
+    .ad-slot-shell {
+      background: repeating-linear-gradient(
+        -45deg,
+        #F8FAFC,
+        #F8FAFC 10px,
+        #F1F5F9 10px,
+        #F1F5F9 20px
+      );
+      border: 1px dashed #CBD5E1;
+    }
+    /* Hide scrollbar cleanly for mobile horizontal pills if needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-800">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#/" data-route="home" class="nav-route flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center shadow-sm shadow-brand-600/25 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <rect x="8" y="12" width="8" height="6" rx="1"></rect>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="text-lg font-extrabold tracking-tight text-slate-900">Pix<span class="text-brand-600">2PDF</span></span>
+            <span class="text-[10px] font-medium text-slate-400 tracking-wide uppercase">Precision PDF Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+          <a href="#/" data-route="home" class="nav-route nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-600 hover:bg-brand-50/70 transition-colors">Converter</a>
+          <a href="#how-it-works" data-scroll="how-it-works" class="nav-scroll px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70 transition-colors">How It Works</a>
+          <a href="#/about" data-route="about" class="nav-route nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70 transition-colors">About</a>
+          <a href="#/privacy-policy" data-route="privacy-policy" class="nav-route nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70 transition-colors">Privacy Policy</a>
+          <a href="#/terms" data-route="terms" class="nav-route nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70 transition-colors">Terms</a>
+          <a href="#/contact" data-route="contact" class="nav-route nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            100% Private
+          </span>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#/" data-route="home" class="nav-route block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-brand-50 hover:text-brand-600">Image to PDF Converter</a>
+      <a href="#how-it-works" data-scroll="how-it-works" class="nav-scroll block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">How It Works &amp; FAQ</a>
+      <a href="#/about" data-route="about" class="nav-route block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">About Us</a>
+      <a href="#/privacy-policy" data-route="privacy-policy" class="nav-route block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">Privacy Policy</a>
+      <a href="#/terms" data-route="terms" class="nav-route block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">Terms of Service</a>
+      <a href="#/disclaimer" data-route="disclaimer" class="nav-route block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">Disclaimer</a>
+      <a href="#/contact" data-route="contact" class="nav-route block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- Hidden File Input (Shared for initial upload & adding more images) -->
+  <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/bmp,image/gif" multiple class="hidden" />
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1">
+
+    <!-- =========================================================
+         PAGE 1: HOME — IMAGE TO PDF CONVERTER + SEO CONTENT
+         ========================================================= -->
+    <div id="page-home" class="page-view">
+
+      <!-- STAGE A: HERO UPLOAD VIEW -->
+      <section id="stage-upload" class="hero-mesh py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-200/80 shadow-xs text-xs font-semibold text-brand-700 mb-5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-600"></i>
+            High-Accuracy Engine &bull; Zero Quality Loss
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Image to PDF Converter
+          </h1>
+          <p class="mt-3.5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Convert multiple JPG, PNG, WebP, and BMP images into crisp, print-ready PDF documents in seconds. Easily adjust page orientation, size, margins, and order.
+          </p>
+
+          <!-- Interactive Drag & Drop Upload Box -->
+          <div id="hero-dropzone" class="mt-8 sm:mt-10 bg-white rounded-3xl border-2 border-dashed border-slate-300 p-7 sm:p-12 shadow-sm hover:border-brand-500 transition-all cursor-pointer">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+              <i data-lucide="images" class="w-8 h-8"></i>
+            </div>
+
+            <button id="hero-select-btn" type="button" class="brand-gradient text-white font-semibold text-base sm:text-lg px-8 sm:px-10 py-4 rounded-2xl shadow-lg shadow-brand-600/25 hover:shadow-xl hover:shadow-brand-600/30 active:scale-[0.98] transition-all inline-flex items-center gap-2.5">
+              <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+              Select Images
+            </button>
+
+            <p class="mt-4 text-sm text-slate-500 font-medium">
+              or drag and drop multiple images anywhere here
+            </p>
+
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">JPG / JPEG</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">PNG</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">WebP</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">BMP</span>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold">Multiple Files Supported</span>
+            </div>
+          </div>
+
+          <!-- Trust Strip -->
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-500 font-medium">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              Processed locally on your device
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="maximize-2" class="w-4 h-4 text-brand-600"></i>
+              Exact aspect-ratio accuracy
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="smartphone" class="w-4 h-4 text-brand-600"></i>
+              Mobile &amp; PC friendly
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE B: WORKSPACE EDITOR VIEW (Shown once 1+ images are added) -->
+      <section id="stage-workspace" class="hidden bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+            <!-- LEFT: Image Grid & Toolbar -->
+            <div class="w-full lg:flex-1 min-w-0">
+              <!-- Workspace Action Bar -->
+              <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-xs flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                  <span id="image-count-badge" class="inline-flex items-center justify-center min-w-[2rem] h-8 px-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold">0</span>
+                  <div>
+                    <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Selected Images</h2>
+                    <p class="text-xs text-slate-500">Drag cards or use arrows to reorder pages</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="add-more-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs sm:text-sm font-semibold transition-colors">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Add More
+                  </button>
+                  <button id="sort-az-btn" type="button" title="Sort images alphabetically" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+                    <i data-lucide="arrow-down-a-z" class="w-4 h-4"></i>
+                    <span id="sort-label">A–Z</span>
+                  </button>
+                  <button id="rotate-all-btn" type="button" title="Rotate all images 90° clockwise" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+                    <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Rotate All</span>
+                  </button>
+                  <button id="clear-all-btn" type="button" title="Remove all images" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs sm:text-sm font-semibold transition-colors">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Clear</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Image Cards Grid (Also acts as a dropzone for more files) -->
+              <div id="workspace-dropzone" class="min-h-[300px] rounded-2xl transition-all">
+                <div id="image-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Sticky Options Panel -->
+            <aside class="w-full lg:w-[360px] xl:w-[380px] shrink-0 lg:sticky lg:top-20 bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                <h2 class="text-base font-bold text-slate-900">Image to PDF Options</h2>
+                <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">Live Preview</span>
+              </div>
+
+              <div class="p-5 space-y-5">
+                <!-- 1. Page Orientation -->
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-600">Page Orientation</label>
+                    <span id="orientation-auto-note" class="hidden text-[11px] font-medium text-brand-600">Auto-matched to image</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" data-orientation="portrait" class="orientation-btn option-card active flex flex-col items-center justify-center gap-2 py-3.5 px-3 rounded-2xl border border-slate-200 text-slate-700 font-semibold text-sm">
+                      <span class="w-5 h-7 rounded-[4px] border-2 border-current block"></span>
+                      Portrait
+                    </button>
+                    <button type="button" data-orientation="landscape" class="orientation-btn option-card flex flex-col items-center justify-center gap-2 py-3.5 px-3 rounded-2xl border border-slate-200 text-slate-700 font-semibold text-sm">
+                      <span class="w-7 h-5 rounded-[4px] border-2 border-current block"></span>
+                      Landscape
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 2. Page Size -->
+                <div>
+                  <label for="page-size-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Page Size</label>
+                  <div class="relative">
+                    <select id="page-size-select" class="w-full appearance-none rounded-2xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                      <option value="a4" selected>A4 (210 &times; 297 mm)</option>
+                      <option value="fit">Fit (Same page size as image)</option>
+                      <option value="letter">US Letter (215.9 &times; 279.4 mm)</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  </div>
+                </div>
+
+                <!-- 3. Margin -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Margin</label>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-margin="none" class="margin-btn option-card active flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl border border-slate-200 text-slate-700 font-semibold text-xs">
+                      <span class="w-7 h-7 rounded border-2 border-current flex items-center justify-center">
+                        <span class="w-full h-full bg-current opacity-20"></span>
+                      </span>
+                      No margin
+                    </button>
+                    <button type="button" data-margin="small" class="margin-btn option-card flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl border border-slate-200 text-slate-700 font-semibold text-xs">
+                      <span class="w-7 h-7 rounded border-2 border-dashed border-current p-1 flex items-center justify-center">
+                        <span class="w-full h-full bg-current opacity-25 rounded-[1px]"></span>
+                      </span>
+                      Small
+                    </button>
+                    <button type="button" data-margin="big" class="margin-btn option-card flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-2xl border border-slate-200 text-slate-700 font-semibold text-xs">
+                      <span class="w-7 h-7 rounded border-2 border-dashed border-current p-1.5 flex items-center justify-center">
+                        <span class="w-full h-full bg-current opacity-25 rounded-[1px]"></span>
+                      </span>
+                      Big
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 4. Image Accuracy / Quality -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">PDF Image Quality</label>
+                  <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                    <button type="button" data-quality="0.95" class="quality-btn py-2 rounded-lg text-xs font-semibold bg-white text-brand-700 shadow-xs transition-all">High</button>
+                    <button type="button" data-quality="0.82" class="quality-btn py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Balanced</button>
+                    <button type="button" data-quality="0.65" class="quality-btn py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Compact</button>
+                  </div>
+                </div>
+
+                <!-- 5. Merge Checkbox -->
+                <label class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 cursor-pointer hover:bg-slate-100/70 transition-colors">
+                  <input id="merge-checkbox" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 accent-indigo-600" />
+                  <span class="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
+                    Merge all images in one PDF file
+                    <span class="block text-[11px] text-slate-500 font-normal mt-0.5">Uncheck to export each image as its own PDF (ZIP)</span>
+                  </span>
+                </label>
+
+                <!-- 6. Custom File Name -->
+                <div>
+                  <label for="pdf-filename-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Output File Name</label>
+                  <div class="flex items-center rounded-xl border border-slate-300 bg-white focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-500/20 overflow-hidden">
+                    <input id="pdf-filename-input" type="text" value="pix2pdf-document" placeholder="my-document" class="w-full px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none" />
+                    <span id="filename-ext-badge" class="px-3 py-2.5 bg-slate-100 text-slate-500 text-xs font-bold border-l border-slate-200">.pdf</span>
+                  </div>
+                </div>
+
+                <!-- Progress Bar (Visible during conversion) -->
+                <div id="conversion-progress-wrap" class="hidden space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-semibold text-brand-700">
+                    <span id="conversion-progress-text">Preparing high-accuracy PDF...</span>
+                    <span id="conversion-progress-pct">0%</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="conversion-progress-bar" class="h-full brand-gradient rounded-full transition-all duration-200" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Convert CTA -->
+                <button id="convert-btn" type="button" class="w-full brand-gradient text-white font-bold text-base py-4 px-6 rounded-2xl shadow-lg shadow-brand-600/25 hover:shadow-xl active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed">
+                  <span>Convert to PDF</span>
+                  <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE C: DOWNLOAD / COMPLETE VIEW -->
+      <section id="stage-result" class="hidden hero-mesh py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80">
+        <div class="max-w-3xl mx-auto">
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-md p-6 sm:p-10 text-center">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 ring-8 ring-emerald-50/50">
+              <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+            </div>
+
+            <h2 id="result-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Your images have been converted to PDF
+            </h2>
+            <p id="result-summary" class="mt-2 text-sm sm:text-base text-slate-500">
+              Ready for instant download &bull; High-accuracy rendering complete
+            </p>
+
+            <!-- Output Metadata Pills -->
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+              <span id="stat-filename" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-700">pix2pdf-document.pdf</span>
+              <span id="stat-pages" class="px-3 py-1.5 rounded-full bg-brand-50 text-brand-700">1 Page</span>
+              <span id="stat-size" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700">0 KB</span>
+              <span id="stat-layout" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-600">A4 Portrait</span>
+            </div>
+
+            <!-- Main Download Controls -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button id="back-to-editor-btn" type="button" title="Back to editor" class="w-12 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+              </button>
+
+              <button id="download-result-btn" type="button" class="brand-gradient text-white font-bold text-base sm:text-lg px-8 sm:px-10 py-3.5 rounded-2xl shadow-lg shadow-brand-600/25 hover:shadow-xl active:scale-[0.98] transition-all inline-flex items-center gap-2.5">
+                <i data-lucide="download" class="w-5 h-5"></i>
+                <span id="download-btn-label">Download PDF</span>
+              </button>
+
+              <button id="copy-link-btn" type="button" title="Copy Pix2PDF website link" class="w-12 h-12 rounded-2xl bg-brand-50 hover:bg-brand-100 text-brand-700 flex items-center justify-center transition-colors">
+                <i data-lucide="link-2" class="w-5 h-5"></i>
+              </button>
+
+              <button id="start-over-btn" type="button" title="Delete and start fresh" class="w-12 h-12 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-colors">
+                <i data-lucide="trash-2" class="w-5 h-5"></i>
+              </button>
+            </div>
+
+            <!-- Quick Adjustments ("Continue to...") -->
+            <div class="mt-9 pt-7 border-t border-slate-100 text-left">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3.5">Quick Actions &amp; Re-Export</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button id="quick-margins-btn" type="button" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/40 transition-all text-left group">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                      <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                      <div class="text-xs font-bold text-slate-800">Tweak Layout</div>
+                      <div class="text-[11px] text-slate-500">Change size or margin</div>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-brand-600"></i>
+                </button>
+
+                <button id="quick-compress-btn" type="button" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/40 transition-all text-left group">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                      <i data-lucide="minimize-2" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                      <div class="text-xs font-bold text-slate-800">Smaller PDF</div>
+                      <div class="text-[11px] text-slate-500">Re-export compact</div>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-brand-600"></i>
+                </button>
+
+                <button id="quick-new-btn" type="button" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/40 transition-all text-left group">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+                      <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                      <div class="text-xs font-bold text-slate-800">New Conversion</div>
+                      <div class="text-[11px] text-slate-500">Upload fresh images</div>
+                    </div>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-brand-600"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Share Strip -->
+            <div class="mt-8 pt-6 border-t border-slate-100">
+              <p class="text-sm font-bold text-slate-800">Found Pix2PDF helpful? Share it with friends!</p>
+              <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <button type="button" data-share="whatsapp" class="share-btn px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i> WhatsApp
+                </button>
+                <button type="button" data-share="twitter" class="share-btn px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5 text-slate-800"></i> X / Twitter
+                </button>
+                <button type="button" data-share="linkedin" class="share-btn px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+                  <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600"></i> LinkedIn
+                </button>
+                <button type="button" data-share="copy" class="share-btn px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-600"></i> Copy Link
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ADSENSE SLOT 1: TOP RESPONSIVE LEADERBOARD (728x90 / Fluid)
+           Policy-safe spacing below interactive tool to avoid accidental clicks
+           ========================================================= -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div class="ad-slot-shell rounded-2xl min-h-[96px] flex flex-col items-center justify-center px-4 py-3 text-center" aria-label="Advertisement Space">
+          <!-- Replace inner span with your Google AdSense <ins class="adsbygoogle"> unit -->
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Advertisement</span>
+          <span class="text-xs text-slate-400 mt-0.5">Responsive Banner Ad Slot (728&times;90 Desktop / 320&times;100 Mobile)</span>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SEO SECTION 1: HOW IT WORKS (3-STEP GUIDE)
+           ========================================================= -->
+      <section id="how-it-works" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Simple Workflow</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">How to Convert Images to PDF Online</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600">
+            Turn single or multiple photos into a clean, well-aligned PDF document in three effortless steps—no registration or software download needed.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
+            <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 font-extrabold text-lg flex items-center justify-center mb-4">1</div>
+            <h3 class="text-lg font-bold text-slate-900">Select Multiple Images</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Tap <strong>Select Images</strong> or drag and drop JPG, PNG, WebP, or BMP files directly from your phone gallery or desktop folder. You can add even more images anytime inside the editor.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
+            <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 font-extrabold text-lg flex items-center justify-center mb-4">2</div>
+            <h3 class="text-lg font-bold text-slate-900">Customize Layout &amp; Order</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Arrange pages in the exact sequence you want, rotate sideways scans, and pick Portrait or Landscape orientation, A4, US Letter, or Fit-to-Image sizing with optional margins.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 font-extrabold text-lg flex items-center justify-center mb-4">3</div>
+            <h3 class="text-lg font-bold text-slate-900">Download Crisp PDF</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Click <strong>Convert to PDF</strong> to compile your file locally in milliseconds. Download a single merged PDF or separate PDFs bundled neatly in a ZIP archive.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SEO SECTION 2: WHY CHOOSE PIX2PDF (FEATURES GRID)
+           ========================================================= -->
+      <section class="bg-white border-y border-slate-200/80 py-14 sm:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Built for Precision</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">Why Choose Pix2PDF for Your Documents?</h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600">
+              Designed for students, professionals, and everyday users who need clean, reliable PDFs without distorted photos or privacy worries.
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center mb-4">
+                <i data-lucide="scan-line" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Pixel-Accurate Aspect Ratio</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Every image is scaled mathematically to fit your chosen page and margin without stretching, cropping, or blurring fine text on scanned notes and receipts.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                <i data-lucide="lock" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">100% Browser-Side Privacy</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Unlike cloud converters that upload your private IDs or invoices to remote servers, Pix2PDF converts everything locally inside your browser memory.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center mb-4">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Merge or Split Output</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Combine dozens of images into one organized multi-page PDF, or uncheck merge to convert every photo into its own standalone PDF packaged in a ZIP file.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                <i data-lucide="ruler" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Print-Ready Page Standards</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Choose exact international A4 (210&times;297 mm), US Letter (215.9&times;279.4 mm), or Fit-to-Image dimensions with No, Small, or Big margins for clean printing.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center mb-4">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Smooth on Mobile &amp; Desktop</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Whether you are compiling handwritten assignments on an Android or iPhone or assembling portfolios on a laptop, the responsive interface adapts effortlessly.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4">
+                <i data-lucide="badge-check" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Zero Watermarks, Always Free</h3>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Create clean, professional PDF files with no forced watermarks, no account sign-ups, and no hidden paywalls holding your downloads hostage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SEO SECTION 3: EDITORIAL PARAGRAPH CONTENT (SEO & ADSENSE VALUE)
+           ========================================================= -->
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <article class="space-y-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            The Fast, Accurate Way to Convert Photos and Scans to PDF
+          </h2>
+          <p>
+            Sharing multiple loose image files over email, WhatsApp, or university portals quickly gets messy—pages arrive out of order, filenames lose context, and printers often clip the edges of differently sized photos. <strong>Pix2PDF</strong> solves this by transforming your JPG, PNG, WebP, and BMP images into a single, standardized PDF document that looks identical on every screen and printer.
+          </p>
+          <p>
+            Many basic online image-to-PDF tools stretch images to fill a page or heavily compress photos until small text becomes unreadable. Pix2PDF uses a precision rendering pipeline that respects each image's natural width and height, applies a clean white backdrop behind transparent PNG graphics, and centers every page accurately within your chosen margin. Whether you select standard <strong>A4</strong> for international documents, <strong>US Letter</strong> for North American forms, or <strong>Fit to Image</strong> for zero-whitespace digital portfolios, your output stays sharp and balanced.
+          </p>
+          <p>
+            Security is equally important when working with scanned IDs, bank statements, medical reports, or college assignments. Because Pix2PDF runs entirely inside your modern web browser using client-side JavaScript, your images are never transmitted over the internet or stored on external cloud servers. Once you close or refresh the tab, all temporary image previews are immediately cleared from memory.
+          </p>
+        </article>
+      </section>
+
+      <!-- =========================================================
+           ADSENSE SLOT 2: IN-CONTENT RESPONSIVE DISPLAY AD
+           ========================================================= -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        <div class="ad-slot-shell rounded-2xl min-h-[120px] flex flex-col items-center justify-center px-4 py-4 text-center" aria-label="Advertisement Space">
+          <!-- Replace inner span with your Google AdSense <ins class="adsbygoogle"> In-Article / Display unit -->
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Advertisement</span>
+          <span class="text-xs text-slate-400 mt-0.5">In-Content Responsive Ad Slot (Auto / Rectangle)</span>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SEO SECTION 4: INTERACTIVE FAQ ACCORDION
+           ========================================================= -->
+      <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Got Questions?</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+          <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>Are my images uploaded to any server during conversion?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Never. Pix2PDF performs 100% of the image processing and PDF generation locally inside your browser. Your personal photos, receipts, and documents stay strictly on your own device.
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>Which image formats does Pix2PDF support?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              You can upload JPG, JPEG, PNG (including transparent PNGs), WebP, BMP, and static GIF files. You can even mix different formats together in the same PDF document.
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>What is the difference between A4, US Letter, and Fit page sizes?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              <strong>A4 (210&times;297 mm)</strong> is the standard paper size used in India, Europe, and most of the world. <strong>US Letter (215.9&times;279.4 mm)</strong> is the standard size in North America. <strong>Fit</strong> automatically sizes each PDF page to match the exact dimensions and aspect ratio of your image with zero extra whitespace.
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>How do I reorder or rotate images before creating the PDF?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              On desktop, simply drag and drop any image card into a new position. On both mobile and desktop, you can also tap the left/right arrows on each card to move pages, click the rotate button to turn an image 90&deg;, or use the A&ndash;Z sort button to order files alphabetically.
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-slate-200/90 overflow-hidden">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>Can I create separate PDF files for each image instead of merging them?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+              Yes! Simply uncheck <strong>Merge all images in one PDF file</strong> in the options panel. Pix2PDF will convert every image into its own PDF and package them together in a single convenient ZIP download.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PAGE 2: ABOUT US
+         ========================================================= -->
+    <div id="page-about" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-12 shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">About Pix2PDF</span>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Built for Fast, Private &amp; Accurate PDFs</h1>
+        <div class="mt-6 space-y-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+          <p>
+            <strong>Pix2PDF</strong> was created with one clear mission: to give everyone a fast, clutter-free, and genuinely accurate way to convert images into PDF documents without installing heavy software or uploading sensitive files to unknown servers.
+          </p>
+          <p>
+            Students scanning handwritten notes, small business owners compiling expense receipts, designers sharing visual mockups, and job seekers preparing application documents all need reliable PDF tools that work just as smoothly on a smartphone as on a desktop browser.
+          </p>
+          <h2 class="text-xl font-bold text-slate-900 pt-2">Our Core Principles</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Privacy by Architecture:</strong> All file conversions run locally in your browser using client-side JavaScript. We never store, inspect, or transmit your images.</li>
+            <li><strong>Print-Grade Accuracy:</strong> We preserve exact image aspect ratios, honor user rotations, and support true millimeter dimensions for A4, US Letter, and Fit-to-Image layouts.</li>
+            <li><strong>Accessible Everywhere:</strong> Completely free to use on Android, iOS, Windows, macOS, and Linux with zero watermarks or mandatory sign-ups.</li>
+          </ul>
+          <div class="pt-4">
+            <a href="#/" data-route="home" class="nav-route inline-flex items-center gap-2 brand-gradient text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-sm">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Image to PDF Converter
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 3: PRIVACY POLICY (AdSense-Ready)
+         ========================================================= -->
+    <div id="page-privacy-policy" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-12 shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Legal &amp; Privacy</span>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Privacy Policy</h1>
+        <p class="mt-2 text-xs text-slate-400 font-medium">Last Updated: December 2026</p>
+
+        <div class="mt-6 space-y-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+          <p>
+            At <strong>Pix2PDF</strong>, protecting your privacy is fundamental to how our website operates. This Privacy Policy explains what information is (and is not) collected when you use our online Image to PDF converter.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">1. Local File Processing (Zero Server Uploads)</h2>
+          <p>
+            All images you select for conversion are processed exclusively inside your own web browser. Your files are never uploaded to our servers, never stored in any cloud database, and never shared with third parties. Closing or refreshing the browser tab immediately clears all temporary image data from device memory.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">2. Cookies &amp; Advertising (Google AdSense)</h2>
+          <p>
+            To keep Pix2PDF free for everyone, we may display advertisements served by third-party ad networks such as <strong>Google AdSense</strong>. Third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.
+          </p>
+          <p>
+            Users may opt out of personalized advertising by visiting Google Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-brand-600 underline">adssettings.google.com</a>) or by managing cookie preferences in their browser settings.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">3. Analytics &amp; Log Information</h2>
+          <p>
+            We may collect standard, non-personally identifiable analytics data (such as browser type, device category, referring pages, and aggregate visit counts) to improve website performance, mobile responsiveness, and user experience.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">4. Children's Privacy</h2>
+          <p>
+            Pix2PDF does not knowingly collect any personally identifiable information from children under the age of 13. If you believe a child has submitted personal information via our contact form, please contact us so we can promptly remove it.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">5. Contact Us Regarding Privacy</h2>
+          <p>
+            If you have any questions about this Privacy Policy, please reach out through our <a href="#/contact" data-route="contact" class="nav-route text-brand-600 font-semibold underline">Contact Page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 4: TERMS OF SERVICE
+         ========================================================= -->
+    <div id="page-terms" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-12 shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Legal</span>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Terms of Service</h1>
+        <p class="mt-2 text-xs text-slate-400 font-medium">Last Updated: December 2026</p>
+
+        <div class="mt-6 space-y-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+          <p>
+            By accessing and using <strong>Pix2PDF</strong>, you agree to comply with and be bound by the following Terms of Service. If you do not agree with any part of these terms, please discontinue use of the website.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">1. Permitted Use</h2>
+          <p>
+            Pix2PDF provides a free browser-based utility for converting image files into PDF format for personal, educational, and commercial workflows. You agree not to misuse the service, attempt to disrupt site availability, or use automated scraping scripts against the site.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">2. Ownership of Your Files</h2>
+          <p>
+            You retain 100% ownership and copyright over all images you process and all PDF documents you generate using Pix2PDF. Because conversion occurs locally on your device, Pix2PDF claims no rights whatsoever over your content.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">3. Service Availability &amp; Updates</h2>
+          <p>
+            We strive to keep Pix2PDF fast, accurate, and continuously available, but we reserve the right to update, modify, or temporarily suspend features without prior notice.
+          </p>
+
+          <h2 class="text-lg font-bold text-slate-900 pt-2">4. Limitation of Liability</h2>
+          <p>
+            Pix2PDF is provided on an "as-is" and "as-available" basis. Always review your generated PDF before printing or submitting official documents. We are not liable for any indirect or consequential damages arising from use of the tool.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 5: DISCLAIMER
+         ========================================================= -->
+    <div id="page-disclaimer" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-12 shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Legal</span>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Disclaimer</h1>
+        <p class="mt-2 text-xs text-slate-400 font-medium">Last Updated: December 2026</p>
+
+        <div class="mt-6 space-y-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+          <p>
+            The tools and educational content provided on <strong>Pix2PDF</strong> are published in good faith for general productivity purposes. While we engineer our PDF conversion engine for high layout and aspect-ratio accuracy, browser memory limits and extremely large source images may affect performance on older devices.
+          </p>
+          <p>
+            Users are responsible for verifying the completeness, readability, and formatting of their downloaded PDF files before submitting them to government portals, academic institutions, or print shops.
+          </p>
+          <p>
+            Pix2PDF may contain advertisements or links to external websites. We do not endorse or assume responsibility for the content, privacy practices, or services of third-party websites.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 6: CONTACT US
+         ========================================================= -->
+    <div id="page-contact" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-7 sm:p-12 shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Get In Touch</span>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Contact Us</h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-600">
+          Have a feature request, found a bug, or want to reach out regarding partnerships? Send us a message below.
+        </p>
+
+        <form id="contact-form" class="mt-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Name</label>
+              <input id="contact-name" type="text" required placeholder="e.g. Aarav Sharma" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+              <input id="contact-email" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20" />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-subject" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Subject</label>
+            <input id="contact-subject" type="text" required placeholder="Feedback, bug report, or inquiry" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20" />
+          </div>
+
+          <div>
+            <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message</label>
+            <textarea id="contact-message" rows="4" required placeholder="Tell us how we can help..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-800 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"></textarea>
+          </div>
+
+          <button type="submit" class="brand-gradient text-white font-semibold text-sm px-7 py-3.5 rounded-xl shadow-md shadow-brand-600/20 hover:shadow-lg transition-all inline-flex items-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Send Message
+          </button>
+        </form>
+
+        <div id="contact-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-start gap-3">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+          <div>
+            <div class="font-bold">Message received!</div>
+            <p class="mt-0.5 text-emerald-700">Thank you for contacting Pix2PDF. We appreciate your feedback and will review your inquiry shortly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Brand Info -->
+        <div class="md:col-span-2">
+          <a href="#/" data-route="home" class="nav-route inline-flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg brand-gradient flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <rect x="8" y="12" width="8" height="6" rx="1"></rect>
+              </svg>
+            </div>
+            <span class="text-lg font-extrabold text-white">Pix<span class="text-brand-500">2PDF</span></span>
+          </a>
+          <p class="mt-3 text-sm text-slate-400 max-w-md leading-relaxed">
+            Fast, accurate, and 100% browser-based Image to PDF converter. Convert JPG, PNG, WebP, and BMP photos into print-ready PDF documents on mobile and desktop with complete privacy.
+          </p>
+        </div>
+
+        <!-- Product Links -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3.5">Tools &amp; Guide</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#/" data-route="home" class="nav-route text-slate-400 hover:text-white transition-colors">Image to PDF Converter</a></li>
+            <li><a href="#how-it-works" data-scroll="how-it-works" class="nav-scroll text-slate-400 hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#faq" data-scroll="faq" class="nav-scroll text-slate-400 hover:text-white transition-colors">FAQ</a></li>
+            <li><a href="#/about" data-route="about" class="nav-route text-slate-400 hover:text-white transition-colors">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Policy Links (Essential for SEO & AdSense) -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3.5">Legal &amp; Support</h3>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#/privacy-policy" data-route="privacy-policy" class="nav-route text-slate-400 hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#/terms" data-route="terms" class="nav-route text-slate-400 hover:text-white transition-colors">Terms of Service</a></li>
+            <li><a href="#/disclaimer" data-route="disclaimer" class="nav-route text-slate-400 hover:text-white transition-colors">Disclaimer</a></li>
+            <li><a href="#/contact" data-route="contact" class="nav-route text-slate-400 hover:text-white transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; 2026 Pix2PDF. All rights reserved.</p>
+        <p>100% Client-Side Processing &bull; Built for Speed &amp; Accuracy</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------- APPLICATION STATE --------------------
+      const state = {
+        images: [], // { id, file, name, url, width, height, rotation }
+        orientation: 'portrait', // 'portrait' | 'landscape'
+        pageSize: 'a4',          // 'a4' | 'fit' | 'letter'
+        margin: 'none',          // 'none' | 'small' | 'big'
+        quality: 0.95,           // 0.95 | 0.82 | 0.65
+        mergeAll: true,
+        sortAsc: true,
+        isConverting: false,
+        resultBlob: null,
+        resultFilename: 'pix2pdf-document.pdf',
+        resultMime: 'application/pdf',
+        resultPageCount: 0,
+        draggedId: null,
+        currentRoute: 'home'
+      };
+
+      let uidCounter = 1;
+
+      // -------------------- DOM ELEMENTS --------------------
+      const els = {
+        fileInput: document.getElementById('file-input'),
+        heroDropzone: document.getElementById('hero-dropzone'),
+        heroSelectBtn: document.getElementById('hero-select-btn'),
+        workspaceDropzone: document.getElementById('workspace-dropzone'),
+        stageUpload: document.getElementById('stage-upload'),
+        stageWorkspace: document.getElementById('stage-workspace'),
+        stageResult: document.getElementById('stage-result'),
+        imageGrid: document.getElementById('image-grid'),
+        imageCountBadge: document.getElementById('image-count-badge'),
+        addMoreBtn: document.getElementById('add-more-btn'),
+        sortAzBtn: document.getElementById('sort-az-btn'),
+        sortLabel: document.getElementById('sort-label'),
+        rotateAllBtn: document.getElementById('rotate-all-btn'),
+        clearAllBtn: document.getElementById('clear-all-btn'),
+        orientationBtns: document.querySelectorAll('.orientation-btn'),
+        orientationAutoNote: document.getElementById('orientation-auto-note'),
+        pageSizeSelect: document.getElementById('page-size-select'),
+        marginBtns: document.querySelectorAll('.margin-btn'),
+        qualityBtns: document.querySelectorAll('.quality-btn'),
+        mergeCheckbox: document.getElementById('merge-checkbox'),
+        pdfFilenameInput: document.getElementById('pdf-filename-input'),
+        filenameExtBadge: document.getElementById('filename-ext-badge'),
+        convertBtn: document.getElementById('convert-btn'),
+        progressWrap: document.getElementById('conversion-progress-wrap'),
+        progressText: document.getElementById('conversion-progress-text'),
+        progressPct: document.getElementById('conversion-progress-pct'),
+        progressBar: document.getElementById('conversion-progress-bar'),
+        resultHeading: document.getElementById('result-heading'),
+        resultSummary: document.getElementById('result-summary'),
+        statFilename: document.getElementById('stat-filename'),
+        statPages: document.getElementById('stat-pages'),
+        statSize: document.getElementById('stat-size'),
+        statLayout: document.getElementById('stat-layout'),
+        downloadResultBtn: document.getElementById('download-result-btn'),
+        downloadBtnLabel: document.getElementById('download-btn-label'),
+        backToEditorBtn: document.getElementById('back-to-editor-btn'),
+        copyLinkBtn: document.getElementById('copy-link-btn'),
+        startOverBtn: document.getElementById('start-over-btn'),
+        quickMarginsBtn: document.getElementById('quick-margins-btn'),
+        quickCompressBtn: document.getElementById('quick-compress-btn'),
+        quickNewBtn: document.getElementById('quick-new-btn'),
+        mobileMenuBtn: document.getElementById('mobile-menu-btn'),
+        mobileMenu: document.getElementById('mobile-menu'),
+        toastContainer: document.getElementById('toast-container'),
+        contactForm: document.getElementById('contact-form'),
+        contactSuccess: document.getElementById('contact-success')
+      };
+
+      // -------------------- UTILITIES --------------------
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function showToast(message, type) {
+        const colors = {
+          success: 'bg-emerald-600 text-white',
+          error: 'bg-rose-600 text-white',
+          info: 'bg-slate-900 text-white'
+        };
+        const toast = document.createElement('div');
+        toast.className = (colors[type] || colors.info) + ' pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-200 translate-y-2 opacity-0';
+        toast.textContent = message;
+        els.toastContainer.appendChild(toast);
+        requestAnimationFrame(function () {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(function () {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 220);
+        }, 3200);
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 KB';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1048576).toFixed(2) + ' MB';
+      }
+
+      function sanitizeFilename(raw) {
+        const cleaned = (raw || '')
+          .trim()
+          .replace(/\.pdf$/i, '')
+          .replace(/\.zip$/i, '')
+          .replace(/[^a-zA-Z0-9_\-\s]/g, '')
+          .replace(/\s+/g, '-');
+        return cleaned || 'pix2pdf-document';
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {
+          // ignore
+        }
+        document.body.removeChild(ta);
+      }
+
+      // -------------------- ROUTING (MULTI-PAGE SPA) --------------------
+      const routeMeta = {
+        'home': {
+          title: 'Pix2PDF — Free Online Image to PDF Converter (Fast, Accurate & Private)',
+          pageId: 'page-home'
+        },
+        'about': {
+          title: 'About Us — Pix2PDF',
+          pageId: 'page-about'
+        },
+        'privacy-policy': {
+          title: 'Privacy Policy — Pix2PDF',
+          pageId: 'page-privacy-policy'
+        },
+        'terms': {
+          title: 'Terms of Service — Pix2PDF',
+          pageId: 'page-terms'
+        },
+        'disclaimer': {
+          title: 'Disclaimer — Pix2PDF',
+          pageId: 'page-disclaimer'
+        },
+        'contact': {
+          title: 'Contact Us — Pix2PDF',
+          pageId: 'page-contact'
+        }
+      };
+
+      function navigateTo(route, scrollTargetId) {
+        const safeRoute = routeMeta[route] ? route : 'home';
+        state.currentRoute = safeRoute;
+
+        document.querySelectorAll('.page-view').forEach(function (sec) {
+          sec.classList.add('hidden');
+        });
+        const targetPage = document.getElementById(routeMeta[safeRoute].pageId);
+        if (targetPage) targetPage.classList.remove('hidden');
+
+        document.title = routeMeta[safeRoute].title;
+
+        // Highlight active nav links
+        document.querySelectorAll('.nav-link').forEach(function (link) {
+          const isMatch = link.getAttribute('data-route') === safeRoute;
+          link.classList.toggle('text-brand-600', isMatch);
+          link.classList.toggle('bg-brand-50', isMatch);
+          link.classList.toggle('font-semibold', isMatch);
+        });
+
+        // Close mobile menu
+        els.mobileMenu.classList.add('hidden');
+        els.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+
+        if (scrollTargetId) {
+          setTimeout(function () {
+            const el = document.getElementById(scrollTargetId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function syncRouteFromHash() {
+        const hash = window.location.hash || '#/';
+        if (hash === '#how-it-works' || hash === '#faq') {
+          navigateTo('home', hash.slice(1));
+          return;
+        }
+        const cleaned = hash.replace(/^#\/?/, '').trim() || 'home';
+        navigateTo(routeMeta[cleaned] ? cleaned : 'home');
+      }
+
+      // -------------------- STAGE MANAGEMENT --------------------
+      function updateStage(stageName) {
+        els.stageUpload.classList.toggle('hidden', stageName !== 'upload');
+        els.stageWorkspace.classList.toggle('hidden', stageName !== 'workspace');
+        els.stageResult.classList.toggle('hidden', stageName !== 'result');
+      }
+
+      // -------------------- IMAGE LOADING --------------------
+      function loadImageMetadata(file) {
+        return new Promise(function (resolve, reject) {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = function () {
+            resolve({
+              id: 'img_' + (uidCounter++),
+              file: file,
+              name: file.name || ('image-' + uidCounter + '.jpg'),
+              url: url,
+              width: img.naturalWidth || 1000,
+              height: img.naturalHeight || 1000,
+              rotation: 0
+            });
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error('Could not read ' + file.name));
+          };
+          img.src = url;
+        });
+      }
+
+      async function handleIncomingFiles(fileList) {
+        if (!fileList || fileList.length === 0) return;
+        const validFiles = Array.from(fileList).filter(function (f) {
+          return f.type && f.type.startsWith('image/');
+        });
+
+        if (validFiles.length === 0) {
+          showToast('Please select valid image files (JPG, PNG, WebP, BMP).', 'error');
+          return;
+        }
+
+        let addedCount = 0;
+        for (let i = 0; i < validFiles.length; i++) {
+          try {
+            const item = await loadImageMetadata(validFiles[i]);
+            state.images.push(item);
+            addedCount++;
+          } catch (err) {
+            showToast('Skipped unreadable file: ' + validFiles[i].name, 'error');
+          }
+        }
+
+        if (addedCount > 0) {
+          // If first upload and user hasn't customized filename, keep default or smart name
+          if (state.images.length === addedCount && els.pdfFilenameInput.value === 'pix2pdf-document') {
+            const base = sanitizeFilename(state.images[0].name.replace(/\.[^/.]+$/, ''));
+            if (base && base.length >= 2) {
+              els.pdfFilenameInput.value = addedCount > 1 ? (base + '-merged') : base;
+            }
+          }
+          navigateTo('home');
+          updateStage('workspace');
+          renderImageGrid();
+          updateFilenameExtensionUI();
+          showToast(addedCount + (addedCount === 1 ? ' image added' : ' images added'), 'success');
+        }
+        els.fileInput.value = '';
+      }
+
+      // -------------------- RENDER WORKSPACE GRID --------------------
+      function getMarginPreviewPadding() {
+        if (state.margin === 'small') return 'p-3';
+        if (state.margin === 'big') return 'p-6';
+        return 'p-0';
+      }
+
+      function getPreviewAspectClass() {
+        if (state.pageSize === 'fit') return 'aspect-[4/3]';
+        if (state.orientation === 'landscape') return 'aspect-[297/210]';
+        return 'aspect-[210/297]';
+      }
+
+      function renderImageGrid() {
+        els.imageCountBadge.textContent = String(state.images.length);
+
+        if (state.images.length === 0) {
+          updateStage('upload');
+          return;
+        }
+
+        const padClass = getMarginPreviewPadding();
+        const aspectClass = getPreviewAspectClass();
+
+        els.imageGrid.innerHTML = state.images.map(function (item, idx) {
+          const isRotatedOdd = (item.rotation % 180) !== 0;
+          const displayW = isRotatedOdd ? item.height : item.width;
+          const displayH = isRotatedOdd ? item.width : item.height;
+
+          return (
+            '<div class="image-card bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group" draggable="true" data-id="' + item.id + '">' +
+              '<!-- Top Bar: Page Number & Quick Actions -->' +
+              '<div class="px-3 py-2 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70">' +
+                '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md">' +
+                  'Page ' + (idx + 1) +
+                '</span>' +
+                '<div class="flex items-center gap-1">' +
+                  '<button type="button" data-action="move-left" data-id="' + item.id + '" ' + (idx === 0 ? 'disabled' : '') + ' title="Move Earlier" class="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 disabled:opacity-30 disabled:pointer-events-none transition-colors">' +
+                    '<i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>' +
+                  '</button>' +
+                  '<button type="button" data-action="move-right" data-id="' + item.id + '" ' + (idx === state.images.length - 1 ? 'disabled' : '') + ' title="Move Later" class="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 disabled:opacity-30 disabled:pointer-events-none transition-colors">' +
+                    '<i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>' +
+                  '</button>' +
+                  '<button type="button" data-action="rotate" data-id="' + item.id + '" title="Rotate 90°" class="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors">' +
+                    '<i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>' +
+                  '</button>' +
+                  '<button type="button" data-action="delete" data-id="' + item.id + '" title="Remove Image" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors">' +
+                    '<i data-lucide="x" class="w-3.5 h-3.5"></i>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<!-- Visual Page Preview Frame -->' +
+              '<div class="p-4 bg-slate-100/80 flex items-center justify-center flex-1 min-h-[210px]">' +
+                '<div class="w-full max-w-[190px] ' + aspectClass + ' bg-white shadow-sm border border-slate-200 rounded-sm overflow-hidden flex items-center justify-center transition-all duration-200 ' + padClass + '">' +
+                  '<img src="' + item.url + '" alt="' + escapeHtml(item.name) + '" class="max-w-full max-h-full object-contain transition-transform duration-200" style="transform: rotate(' + item.rotation + 'deg);" />' +
+                '</div>' +
+              '</div>' +
+
+              '<!-- Footer: Filename & Resolution -->' +
+              '<div class="px-3.5 py-2.5 border-t border-slate-100 bg-white">' +
+                '<p class="text-xs font-semibold text-slate-800 truncate" title="' + escapeHtml(item.name) + '">' + escapeHtml(item.name) + '</p>' +
+                '<p class="text-[11px] text-slate-400 mt-0.5">' + displayW + ' &times; ' + displayH + ' px' + (item.rotation ? ' &bull; ' + item.rotation + '&deg;' : '') + '</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        attachDragHandlers();
+        refreshIcons();
+      }
+
+      // -------------------- DRAG & DROP REORDERING --------------------
+      function attachDragHandlers() {
+        const cards = els.imageGrid.querySelectorAll('.image-card');
+        cards.forEach(function (card) {
+          card.addEventListener('dragstart', function (e) {
+            state.draggedId = card.getAttribute('data-id');
+            card.classList.add('dragging');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', state.draggedId);
+            }
+          });
+
+          card.addEventListener('dragend', function () {
+            card.classList.remove('dragging');
+            state.draggedId = null;
+            els.imageGrid.querySelectorAll('.image-card').forEach(function (c) {
+              c.classList.remove('drag-over');
+            });
+          });
+
+          card.addEventListener('dragover', function (e) {
+            if (!state.draggedId) return;
+            e.preventDefault();
+            const targetId = card.getAttribute('data-id');
+            if (targetId && targetId !== state.draggedId) {
+              card.classList.add('drag-over');
+            }
+          });
+
+          card.addEventListener('dragleave', function () {
+            card.classList.remove('drag-over');
+          });
+
+          card.addEventListener('drop', function (e) {
+            if (!state.draggedId) return;
+            e.preventDefault();
+            e.stopPropagation();
+            card.classList.remove('drag-over');
+            const targetId = card.getAttribute('data-id');
+            if (!targetId || targetId === state.draggedId) return;
+
+            const fromIdx = state.images.findIndex(function (i) { return i.id === state.draggedId; });
+            const toIdx = state.images.findIndex(function (i) { return i.id === targetId; });
+            if (fromIdx > -1 && toIdx > -1) {
+              const moved = state.images.splice(fromIdx, 1)[0];
+              state.images.splice(toIdx, 0, moved);
+              renderImageGrid();
+            }
+          });
+        });
+      }
+
+      // -------------------- OPTIONS UI SYNC --------------------
+      function updateOrientationUI() {
+        const isFit = state.pageSize === 'fit';
+        els.orientationAutoNote.classList.toggle('hidden', !isFit);
+        els.orientationBtns.forEach(function (btn) {
+          const val = btn.getAttribute('data-orientation');
+          btn.classList.toggle('active', !isFit && val === state.orientation);
+          btn.disabled = isFit;
+          btn.classList.toggle('opacity-45', isFit);
+          btn.classList.toggle('cursor-not-allowed', isFit);
+        });
+      }
+
+      function updateFilenameExtensionUI() {
+        const willBeZip = !state.mergeAll && state.images.length > 1;
+        els.filenameExtBadge.textContent = willBeZip ? '.zip' : '.pdf';
+      }
+
+      // -------------------- HIGH-ACCURACY IMAGE -> CANVAS -> PDF ENGINE --------------------
+      function renderNormalizedImage(item, quality) {
+        return new Promise(function (resolve, reject) {
+          const img = new Image();
+          img.onload = function () {
+            try {
+              const rot = ((item.rotation % 360) + 360) % 360;
+              const isOdd = (rot === 90 || rot === 270);
+
+              let natW = img.naturalWidth || item.width;
+              let natH = img.naturalHeight || item.height;
+
+              // Safe high-res cap (4000px max edge keeps 300+ DPI sharpness on A4 while preventing mobile OOM crashes)
+              const MAX_DIM = 4000;
+              let scale = 1;
+              if (Math.max(natW, natH) > MAX_DIM) {
+                scale = MAX_DIM / Math.max(natW, natH);
+              }
+
+              const drawW = Math.max(1, Math.round(natW * scale));
+              const drawH = Math.max(1, Math.round(natH * scale));
+
+              const canvas = document.createElement('canvas');
+              canvas.width = isOdd ? drawH : drawW;
+              canvas.height = isOdd ? drawW : drawH;
+
+              const ctx = canvas.getContext('2d');
+              // Pure white background prevents transparent PNG/WebP from turning black in JPEG
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+              ctx.save();
+              ctx.translate(canvas.width / 2, canvas.height / 2);
+              ctx.rotate((rot * Math.PI) / 180);
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+              ctx.restore();
+
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              resolve({
+                dataUrl: dataUrl,
+                widthPx: canvas.width,
+                heightPx: canvas.height
+              });
+            } catch (e) {
+              reject(e);
+            }
+          };
+          img.onerror = function () {
+            reject(new Error('Failed to decode ' + item.name));
+          };
+          img.src = item.url;
+        });
+      }
+
+      function getMarginMm() {
+        if (state.margin === 'small') return 10;
+        if (state.margin === 'big') return 22;
+        return 0;
+      }
+
+      function getPageSpecMm(imgWidthPx, imgHeightPx) {
+        const marginMm = getMarginMm();
+        if (state.pageSize === 'fit') {
+          // 96 CSS px = 25.4 mm -> exact physical proportion
+          const imgWmm = (imgWidthPx * 25.4) / 96;
+          const imgHmm = (imgHeightPx * 25.4) / 96;
+          const pageW = imgWmm + marginMm * 2;
+          const pageH = imgHmm + marginMm * 2;
+          return {
+            orientation: pageW >= pageH ? 'landscape' : 'portrait',
+            pageW: pageW,
+            pageH: pageH,
+            marginMm: marginMm
+          };
+        }
+
+        // Standard exact dimensions in millimeters
+        const base = state.pageSize === 'letter'
+          ? { w: 215.9, h: 279.4 }
+          : { w: 210, h: 297 };
+
+        const isLand = state.orientation === 'landscape';
+        return {
+          orientation: isLand ? 'landscape' : 'portrait',
+          pageW: isLand ? base.h : base.w,
+          pageH: isLand ? base.w : base.h,
+          marginMm: marginMm
+        };
+      }
+
+      function addNormalizedImageToDoc(doc, rendered, spec, isFirstPage) {
+        if (!isFirstPage) {
+          doc.addPage([spec.pageW, spec.pageH], spec.orientation);
+        }
+
+        const availW = Math.max(1, spec.pageW - spec.marginMm * 2);
+        const availH = Math.max(1, spec.pageH - spec.marginMm * 2);
+
+        // Aspect-ratio-preserving fit (zero stretching, zero cropping)
+        const imgAspect = rendered.widthPx / rendered.heightPx;
+        const boxAspect = availW / availH;
+
+        let drawW, drawH;
+        if (imgAspect > boxAspect) {
+          drawW = availW;
+          drawH = availW / imgAspect;
+        } else {
+          drawH = availH;
+          drawW = availH * imgAspect;
+        }
+
+        const offsetX = spec.marginMm + (availW - drawW) / 2;
+        const offsetY = spec.marginMm + (availH - drawH) / 2;
+
+        doc.addImage(rendered.dataUrl, 'JPEG', offsetX, offsetY, drawW, drawH, undefined, 'MEDIUM');
+      }
+
+      function setProgress(pct, label) {
+        els.progressBar.style.width = pct + '%';
+        els.progressPct.textContent = pct + '%';
+        if (label) els.progressText.textContent = label;
+      }
+
+      async function convertImagesToPdf() {
+        if (state.isConverting || state.images.length === 0) return;
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF engine is still loading. Please try again in a moment.', 'error');
+          return;
+        }
+
+        const jsPDFCtor = window.jspdf.jsPDF;
+        state.isConverting = true;
+        els.convertBtn.disabled = true;
+        els.progressWrap.classList.remove('hidden');
+        setProgress(5, 'Initializing precision PDF engine...');
+
+        try {
+          const total = state.images.length;
+          const baseName = sanitizeFilename(els.pdfFilenameInput.value);
+          const mergeMode = state.mergeAll || total === 1;
+
+          if (mergeMode) {
+            let doc = null;
+            for (let i = 0; i < total; i++) {
+              const pct = Math.round(((i + 0.4) / total) * 85) + 5;
+              setProgress(pct, 'Processing image ' + (i + 1) + ' of ' + total + '...');
+              const rendered = await renderNormalizedImage(state.images[i], state.quality);
+              const spec = getPageSpecMm(rendered.widthPx, rendered.heightPx);
+
+              if (i === 0) {
+                doc = new jsPDFCtor({
+                  orientation: spec.orientation,
+                  unit: 'mm',
+                  format: [spec.pageW, spec.pageH],
+                  compress: true
+                });
+                addNormalizedImageToDoc(doc, rendered, spec, true);
+              } else {
+                addNormalizedImageToDoc(doc, rendered, spec, false);
+              }
+            }
+
+            setProgress(96, 'Finalizing PDF document...');
+            const pdfBlob = doc.output('blob');
+            state.resultBlob = pdfBlob;
+            state.resultFilename = baseName + '.pdf';
+            state.resultMime = 'application/pdf';
+            state.resultPageCount = total;
+          } else {
+            if (!window.JSZip) {
+              throw new Error('ZIP library unavailable. Please enable Merge mode.');
+            }
+            const zip = new window.JSZip();
+            for (let i = 0; i < total; i++) {
+              const pct = Math.round(((i + 0.4) / total) * 82) + 5;
+              setProgress(pct, 'Building PDF ' + (i + 1) + ' of ' + total + '...');
+              const rendered = await renderNormalizedImage(state.images[i], state.quality);
+              const spec = getPageSpecMm(rendered.widthPx, rendered.heightPx);
+
+              const singleDoc = new jsPDFCtor({
+                orientation: spec.orientation,
+                unit: 'mm',
+                format: [spec.pageW, spec.pageH],
+                compress: true
+              });
+              addNormalizedImageToDoc(singleDoc, rendered, spec, true);
+
+              const itemBase = sanitizeFilename(state.images[i].name.replace(/\.[^/.]+$/, ''));
+              const pdfName = String(i + 1).padStart(2, '0') + '-' + itemBase + '.pdf';
+              zip.file(pdfName, singleDoc.output('arraybuffer'));
+            }
+
+            setProgress(95, 'Packaging PDFs into ZIP archive...');
+            const zipBlob = await zip.generateAsync({ type: 'blob' });
+            state.resultBlob = zipBlob;
+            state.resultFilename = baseName + '.zip';
+            state.resultMime = 'application/zip';
+            state.resultPageCount = total;
+          }
+
+          setProgress(100, 'Complete!');
+          populateResultScreen();
+          updateStage('result');
+          triggerDownload();
+          showToast('Conversion complete! Download started.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Conversion failed: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+        } finally {
+          state.isConverting = false;
+          els.convertBtn.disabled = false;
+          setTimeout(function () {
+            els.progressWrap.classList.add('hidden');
+            setProgress(0, '');
+          }, 300);
+        }
+      }
+
+      function populateResultScreen() {
+        const isZip = state.resultMime === 'application/zip';
+        els.resultHeading.textContent = isZip
+          ? 'Your individual PDFs are ready!'
+          : 'The images have been converted to PDF';
+        els.resultSummary.textContent = isZip
+          ? state.resultPageCount + ' separate PDF files packaged into a clean ZIP archive.'
+          : 'Crisp, aspect-ratio-accurate PDF compiled locally in your browser.';
+        els.downloadBtnLabel.textContent = isZip ? 'Download ZIP (PDFs)' : 'Download PDF';
+
+        els.statFilename.textContent = state.resultFilename;
+        els.statPages.textContent = state.resultPageCount + (state.resultPageCount === 1 ? ' Page' : ' Pages');
+        els.statSize.textContent = formatBytes(state.resultBlob ? state.resultBlob.size : 0);
+
+        const sizeLabel = state.pageSize === 'fit'
+          ? 'Fit to Image'
+          : (state.pageSize === 'letter' ? 'US Letter' : 'A4') + ' ' + (state.orientation === 'landscape' ? 'Landscape' : 'Portrait');
+        els.statLayout.textContent = sizeLabel;
+      }
+
+      function triggerDownload() {
+        if (!state.resultBlob) return;
+        const blobUrl = URL.createObjectURL(state.resultBlob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = state.resultFilename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(blobUrl);
+        }, 1500);
+      }
+
+      function clearAllImages() {
+        state.images.forEach(function (item) {
+          if (item.url) URL.revokeObjectURL(item.url);
+        });
+        state.images = [];
+        state.resultBlob = null;
+        els.pdfFilenameInput.value = 'pix2pdf-document';
+        renderImageGrid();
+        updateStage('upload');
+      }
+
+      // -------------------- EVENT LISTENERS --------------------
+
+      // File Input & Hero Dropzone
+      els.heroSelectBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        els.fileInput.click();
+      });
+
+      els.heroDropzone.addEventListener('click', function () {
+        els.fileInput.click();
+      });
+
+      els.addMoreBtn.addEventListener('click', function () {
+        els.fileInput.click();
+      });
+
+      els.fileInput.addEventListener('change', function (e) {
+        handleIncomingFiles(e.target.files);
+      });
+
+      function bindDropzone(el) {
+        ['dragenter', 'dragover'].forEach(function (evName) {
+          el.addEventListener(evName, function (e) {
+            if (state.draggedId) return; // Internal card reorder
+            e.preventDefault();
+            el.classList.add('dropzone-active');
+          });
+        });
+        ['dragleave', 'drop'].forEach(function (evName) {
+          el.addEventListener(evName, function (e) {
+            if (state.draggedId) return;
+            e.preventDefault();
+            el.classList.remove('dropzone-active');
+          });
+        });
+        el.addEventListener('drop', function (e) {
+          if (state.draggedId) return;
+          e.preventDefault();
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleIncomingFiles(e.dataTransfer.files);
+          }
+        });
+      }
+
+      bindDropzone(els.heroDropzone);
+      bindDropzone(els.workspaceDropzone);
+
+      // Delegated Image Card Actions (Move, Rotate, Delete)
+      els.imageGrid.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const idx = state.images.findIndex(function (i) { return i.id === id; });
+        if (idx === -1) return;
+
+        if (action === 'delete') {
+          const removed = state.images.splice(idx, 1)[0];
+          if (removed && removed.url) URL.revokeObjectURL(removed.url);
+          renderImageGrid();
+          updateFilenameExtensionUI();
+          showToast('Image removed', 'info');
+        } else if (action === 'rotate') {
+          state.images[idx].rotation = (state.images[idx].rotation + 90) % 360;
+          renderImageGrid();
+        } else if (action === 'move-left' && idx > 0) {
+          const tmp = state.images[idx - 1];
+          state.images[idx - 1] = state.images[idx];
+          state.images[idx] = tmp;
+          renderImageGrid();
+        } else if (action === 'move-right' && idx < state.images.length - 1) {
+          const tmp = state.images[idx + 1];
+          state.images[idx + 1] = state.images[idx];
+          state.images[idx] = tmp;
+          renderImageGrid();
+        }
+      });
+
+      // Workspace Toolbar Buttons
+      els.sortAzBtn.addEventListener('click', function () {
+        if (state.images.length < 2) return;
+        state.images.sort(function (a, b) {
+          return state.sortAsc
+            ? a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+            : b.name.localeCompare(a.name, undefined, { numeric: true, sensitivity: 'base' });
+        });
+        state.sortAsc = !state.sortAsc;
+        els.sortLabel.textContent = state.sortAsc ? 'A–Z' : 'Z–A';
+        renderImageGrid();
+        showToast('Sorted ' + (state.sortAsc ? 'Z to A' : 'A to Z'), 'info');
+      });
+
+      els.rotateAllBtn.addEventListener('click', function () {
+        if (state.images.length === 0) return;
+        state.images.forEach(function (item) {
+          item.rotation = (item.rotation + 90) % 360;
+        });
+        renderImageGrid();
+        showToast('Rotated all images 90°', 'info');
+      });
+
+      els.clearAllBtn.addEventListener('click', function () {
+        clearAllImages();
+        showToast('Cleared all images', 'info');
+      });
+
+      // Sidebar Options
+      els.orientationBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (state.pageSize === 'fit') return;
+          state.orientation = btn.getAttribute('data-orientation');
+          updateOrientationUI();
+          renderImageGrid();
+        });
+      });
+
+      els.pageSizeSelect.addEventListener('change', function (e) {
+        state.pageSize = e.target.value;
+        updateOrientationUI();
+        renderImageGrid();
+      });
+
+      els.marginBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.margin = btn.getAttribute('data-margin');
+          els.marginBtns.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderImageGrid();
+        });
+      });
+
+      els.qualityBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.quality = parseFloat(btn.getAttribute('data-quality')) || 0.95;
+          els.qualityBtns.forEach(function (b) {
+            const isSel = b === btn;
+            b.classList.toggle('bg-white', isSel);
+            b.classList.toggle('text-brand-700', isSel);
+            b.classList.toggle('shadow-xs', isSel);
+            b.classList.toggle('text-slate-600', !isSel);
+          });
+        });
+      });
+
+      els.mergeCheckbox.addEventListener('change', function (e) {
+        state.mergeAll = e.target.checked;
+        updateFilenameExtensionUI();
+      });
+
+      // Convert & Result Screen Controls
+      els.convertBtn.addEventListener('click', convertImagesToPdf);
+      els.downloadResultBtn.addEventListener('click', triggerDownload);
+
+      els.backToEditorBtn.addEventListener('click', function () {
+        updateStage('workspace');
+      });
+
+      els.startOverBtn.addEventListener('click', function () {
+        clearAllImages();
+        showToast('Ready for new images', 'info');
+      });
+
+      els.copyLinkBtn.addEventListener('click', function () {
+        copyTextToClipboard(window.location.href).then(function () {
+          showToast('Website link copied to clipboard!', 'success');
+        });
+      });
+
+      els.quickMarginsBtn.addEventListener('click', function () {
+        updateStage('workspace');
+        showToast('Adjust orientation, page size, or margins and convert again.', 'info');
+      });
+
+      els.quickCompressBtn.addEventListener('click', function () {
+        state.quality = 0.65;
+        els.qualityBtns.forEach(function (b) {
+          const isSel = b.getAttribute('data-quality') === '0.65';
+          b.classList.toggle('bg-white', isSel);
+          b.classList.toggle('text-brand-700', isSel);
+          b.classList.toggle('shadow-xs', isSel);
+          b.classList.toggle('text-slate-600', !isSel);
+        });
+        updateStage('workspace');
+        convertImagesToPdf();
+      });
+
+      els.quickNewBtn.addEventListener('click', function () {
+        clearAllImages();
+      });
+
+      // Share Buttons
+      document.querySelectorAll('.share-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const platform = btn.getAttribute('data-share');
+          const url = encodeURIComponent(window.location.href);
+          const text = encodeURIComponent('Convert multiple images to high-accuracy PDFs for free on Pix2PDF!');
+          if (platform === 'copy') {
+            copyTextToClipboard(window.location.href).then(function () {
+              showToast('Link copied to clipboard!', 'success');
+            });
+          } else if (platform === 'whatsapp') {
+            window.open('https://wa.me/?text=' + text + '%20' + url, '_blank', 'noopener,noreferrer');
+          } else if (platform === 'twitter') {
+            window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + url, '_blank', 'noopener,noreferrer');
+          } else if (platform === 'linkedin') {
+            window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + url, '_blank', 'noopener,noreferrer');
+          }
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const item = trigger.closest('.faq-item');
+          const body = item.querySelector('.faq-body');
+          const icon = item.querySelector('.faq-icon');
+          const isOpen = !body.classList.contains('hidden');
+
+          document.querySelectorAll('.faq-item').forEach(function (other) {
+            other.querySelector('.faq-body').classList.add('hidden');
+            other.querySelector('.faq-icon').classList.remove('rotate-180');
+          });
+
+          if (!isOpen) {
+            body.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+          }
+        });
+      });
+
+      // Navigation & Mobile Menu
+      els.mobileMenuBtn.addEventListener('click', function () {
+        const isHidden = els.mobileMenu.classList.toggle('hidden');
+        els.mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.querySelectorAll('.nav-route').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const route = link.getAttribute('data-route') || 'home';
+          window.location.hash = route === 'home' ? '#/' : ('#/' + route);
+          navigateTo(route);
+        });
+      });
+
+      document.querySelectorAll('.nav-scroll').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-scroll');
+          navigateTo('home', targetId);
+        });
+      });
+
+      window.addEventListener('hashchange', syncRouteFromHash);
+
+      // Contact Form Submission
+      if (els.contactForm) {
+        els.contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          els.contactForm.reset();
+          els.contactSuccess.classList.remove('hidden');
+          showToast('Thank you! Your message has been sent.', 'success');
+        });
+      }
+
+      // -------------------- INITIALIZE --------------------
+      updateOrientationUI();
+      syncRouteFromHash();
+      refreshIcons();
+    })();
+  </script>
+</body>
+</html>
