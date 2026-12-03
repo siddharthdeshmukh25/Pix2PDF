@@ -56,13 +56,11 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       title: tool.title,
       description: tool.description,
-      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: `${tool.name} — ${SITE_NAME}` }],
     },
     twitter: {
       card: 'summary_large_image',
       title: tool.title,
       description: tool.description,
-      images: ['/opengraph-image'],
     },
   };
 }
