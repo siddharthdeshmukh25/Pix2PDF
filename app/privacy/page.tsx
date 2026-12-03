@@ -31,9 +31,18 @@ export default function PrivacyPage() {
 
         <h2>Advertising</h2>
         <p>
-          Display ads keep the site free. Our advertising partner may set cookies or read a device
-          identifier to measure and personalise ads, subject to your consent and to your browser
-          settings. Ads appear in fixed banner slots; they are not attached to the buttons you use.
+          Display ads keep the site free. We use third-party advertising networks, including Google
+          AdSense, which may use cookies and similar technologies (including the DoubleClick cookie)
+          to serve and measure ads based on your visits to this and other sites. These cookies are
+          set by our advertising partners, not by MultiWork.
+        </p>
+        <p>
+          You can opt out of personalised advertising by Google at{' '}
+          <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">
+            google.com/settings/ads
+          </a>{' '}
+          and learn more in Google&apos;s privacy policy. Ads appear only in fixed banner slots; they
+          are never attached to the buttons you use to convert a file.
         </p>
 
         <h2>Contact messages</h2>
