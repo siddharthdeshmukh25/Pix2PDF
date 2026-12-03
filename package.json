@@ -1,12 +1,27 @@
 {
-  "name": "pix2pdf",
-  "version": "1.0.0",
+  "name": "multiwork",
+  "version": "2.0.0",
   "private": true,
-  "description": "Pix2PDF — free browser-based image to PDF converter",
+  "description": "MultiWork — free browser-based PDF toolkit",
   "scripts": {
-    "dev": "python -m http.server 4317 --bind 127.0.0.1"
+    "dev": "next dev --hostname 127.0.0.1 --port 4317",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 4317"
   },
   "dependencies": {
-    "nodemailer": "^6.9.16"
+    "fflate": "^0.8.2",
+    "next": "^15.5.29",
+    "nodemailer": "^6.9.16",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "4.10.38",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "typescript": "^5.7.2"
   }
 }
