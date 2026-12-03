@@ -3,6 +3,8 @@ import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ServiceWorker from '@/components/ServiceWorker';
+import { Analytics } from '@vercel/analytics/next';
+import Script from 'next/script';
 
 const SITE = 'https://www.multiwork.in';
 
@@ -65,6 +67,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <SiteFooter />
         <ServiceWorker />
+        <Analytics />
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9013540088743372"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
