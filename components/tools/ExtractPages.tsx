@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
 import PdfPicker from '@/components/PdfPicker';
 import { Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import { baseName, loadPdf, nextFrame, parsePages } from '@/lib/pdf';
@@ -44,6 +44,7 @@ export default function ExtractPages() {
       const { pages, error: pageError } = parsePages(pageInput, pageCount);
       if (pageError) throw new Error(pageError);
 
+      const { PDFDocument } = await import('pdf-lib');
       const target = await PDFDocument.create();
       const copied = await target.copyPages(source, pages.map((page) => page - 1));
       copied.forEach((page) => {

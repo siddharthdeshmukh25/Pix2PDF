@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+
 import PdfPicker from '@/components/PdfPicker';
 import { Field, Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import { baseName, loadPdf, nextFrame, parsePages } from '@/lib/pdf';
@@ -53,6 +53,7 @@ export default function PageNumbers() {
     setProgress(4);
 
     try {
+      const { StandardFonts, rgb } = await import('pdf-lib');
       const doc = await loadPdf(file);
       const pageCount = doc.getPageCount();
       setTotal(pageCount);

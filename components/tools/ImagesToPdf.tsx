@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
 import Icon from '@/components/Icon';
 import { Dropzone, Field, Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import {
@@ -72,6 +72,7 @@ export default function ImagesToPdf({
     setProgress(3);
 
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const doc = await PDFDocument.create();
       const marginPoints = Number(margin) * 2.83465;
       const maxSide = quality === 'small' ? 1500 : quality === 'high' ? 2400 : 3200;

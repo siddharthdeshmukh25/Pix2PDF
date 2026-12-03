@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { degrees } from 'pdf-lib';
 import PdfPicker from '@/components/PdfPicker';
 import { Field, Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import { baseName, loadPdf, nextFrame, parsePages } from '@/lib/pdf';
@@ -52,6 +51,7 @@ export default function RotatePdf() {
         targets = Array.from({ length: pageCount }, (_, index) => index + 1);
       }
 
+      const { degrees } = await import('pdf-lib');
       targets.forEach((pageNumber, index) => {
         const page = doc.getPage(pageNumber - 1);
         const current = page.getRotation().angle;

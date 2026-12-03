@@ -24,7 +24,7 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <h4>Tools</h4>
+            <h3>Tools</h3>
             <ul>
               {tools.slice(0, 5).map((tool) => (
                 <li key={tool.slug}>
@@ -35,7 +35,7 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <h4>More tools</h4>
+            <h3>More tools</h3>
             <ul>
               {tools.slice(5).map((tool) => (
                 <li key={tool.slug}>
@@ -46,7 +46,7 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <h4>Site</h4>
+            <h3>Site</h3>
             <ul>
               <li>
                 <Link href="/about">About</Link>

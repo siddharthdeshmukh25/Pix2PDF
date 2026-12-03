@@ -259,7 +259,7 @@ img {
   flex-wrap: wrap;
   gap: 8px 20px;
   font-size: 13.5px;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .hero-meta span {
@@ -379,7 +379,7 @@ img {
 .step .num {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .step h3 {
@@ -1054,7 +1054,7 @@ textarea.input {
   gap: 32px;
 }
 
-.footer-grid h4 {
+.footer-grid h3 {
   font-size: 12.5px;
   text-transform: uppercase;
   letter-spacing: 0.07em;

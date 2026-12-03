@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
 import PdfPicker from '@/components/PdfPicker';
 import { Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import { baseName, loadPdf, nextFrame, parsePages } from '@/lib/pdf';
@@ -52,6 +52,7 @@ export default function RemovePages() {
         throw new Error('A PDF needs at least one page — leave one page in place.');
       }
 
+      const { PDFDocument } = await import('pdf-lib');
       const target = await PDFDocument.create();
       const copied = await target.copyPages(source, keep);
       copied.forEach((page) => target.addPage(page));

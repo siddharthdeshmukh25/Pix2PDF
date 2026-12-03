@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
-import { zipSync } from 'fflate';
+import type { PDFDocument } from 'pdf-lib';
 import PdfPicker from '@/components/PdfPicker';
 import { Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import { baseName, loadPdf, nextFrame } from '@/lib/pdf';
@@ -78,6 +77,7 @@ export default function SplitPdf() {
 
       for (let index = 0; index < groups.length; index += 1) {
         const group = groups[index];
+        const { PDFDocument } = await import('pdf-lib');
         const target = await PDFDocument.create();
         const copied = await target.copyPages(
           source,
@@ -100,6 +100,7 @@ export default function SplitPdf() {
           detail: `${groups[0].pages.length} page${groups[0].pages.length === 1 ? '' : 's'}`,
         });
       } else {
+        const { zipSync } = await import('fflate');
         const zipped = zipSync(entries, { level: 6 });
         setResult({
           blob: new Blob([new Uint8Array(zipped)], { type: 'application/zip' }),

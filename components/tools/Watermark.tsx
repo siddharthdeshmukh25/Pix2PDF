@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
 import PdfPicker from '@/components/PdfPicker';
 import { Field, Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import { baseName, loadPdf, nextFrame, parsePages } from '@/lib/pdf';
 
 const STEPS = ['Opening the PDF', 'Preparing the text', 'Placing the watermark', 'Saving the file'];
 
-function hexToRgb(hex: string) {
+function hexToRgb(hex: string, rgb: (r: number, g: number, b: number) => any) {
   const clean = hex.replace('#', '');
   const value = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
   const number = Number.parseInt(value || '999999', 16);
@@ -60,6 +60,7 @@ export default function Watermark() {
     setProgress(4);
 
     try {
+      const { PDFDocument, StandardFonts, degrees, rgb } = await import('pdf-lib');
       const doc = await loadPdf(file);
       const pageCount = doc.getPageCount();
       setTotal(pageCount);
@@ -84,7 +85,7 @@ export default function Watermark() {
           y: page.getHeight() / 2 - fontSize / 3,
           size: fontSize,
           font,
-          color: hexToRgb(color),
+          color: hexToRgb(color, rgb),
           opacity: Math.max(0.02, Math.min(1, (Number(opacity) || 25) / 100)),
           rotate: degrees(Number(angle) || 0),
         });

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
 import Icon from '@/components/Icon';
 import { Dropzone, Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import { baseName, formatBytes, loadPdf, nextFrame } from '@/lib/pdf';
@@ -46,6 +46,7 @@ export default function MergePdf() {
     setProgress(3);
 
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const merged = await PDFDocument.create();
       let pageCount = 0;
 

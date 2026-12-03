@@ -1,6 +1,6 @@
 'use client';
 
-import { PDFDocument } from 'pdf-lib';
+import type { PDFDocument } from 'pdf-lib';
 
 export function download(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -27,6 +27,7 @@ export function baseName(name: string): string {
 export async function loadPdf(file: File): Promise<PDFDocument> {
   const bytes = await file.arrayBuffer();
   try {
+    const { PDFDocument } = await import('pdf-lib');
     return await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
   } catch {
     throw new Error(

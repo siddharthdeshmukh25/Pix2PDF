@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { zipSync } from 'fflate';
 import PdfPicker from '@/components/PdfPicker';
 import { Field, Notice, ProcessingModal, ResultPanel } from '@/components/ToolKit';
 import { baseName, loadPdf, nextFrame } from '@/lib/pdf';
@@ -94,6 +93,7 @@ export default function PdfToImages() {
       if (single) {
         setResult({ blob: single, name: singleName, detail: '1 page' });
       } else {
+        const { zipSync } = await import('fflate');
         const zipped = zipSync(entries, { level: 6 });
         setResult({
           blob: new Blob([new Uint8Array(zipped)], { type: 'application/zip' }),
