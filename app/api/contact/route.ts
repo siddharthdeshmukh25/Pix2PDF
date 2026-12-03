@@ -87,9 +87,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  const to = process.env.CONTACT_TO || user;
+  const user = (process.env.SMTP_USER || '').trim();
+  // Google shows app passwords in groups of four; the spaces are not part of the password.
+  const pass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
+  const to = (process.env.CONTACT_TO || user).trim();
 
   if (!user || !pass || !to) {
     return NextResponse.json(
