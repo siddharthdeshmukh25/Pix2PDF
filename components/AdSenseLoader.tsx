@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Script from 'next/script';
+import { hasConsent } from '@/lib/consent';
 
 const CLIENT = 'ca-pub-7174268794296112';
 
@@ -9,13 +10,7 @@ export default function AdSenseLoader() {
   const [consented, setConsented] = useState(false);
 
   useEffect(() => {
-    const check = () => {
-      try {
-        if (localStorage.getItem('mw_consent') === '1') setConsented(true);
-      } catch {
-        // ignore
-      }
-    };
+    const check = () => setConsented(hasConsent('ads'));
     check();
     const handler = () => check();
     window.addEventListener('mw-consent', handler);

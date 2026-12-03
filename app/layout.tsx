@@ -3,9 +3,10 @@ import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ServiceWorker from '@/components/ServiceWorker';
-import { Analytics } from '@vercel/analytics/next';
 import CookieConsent from '@/components/CookieConsent';
 import AdSenseLoader from '@/components/AdSenseLoader';
+import AnalyticsLoader from '@/components/AnalyticsLoader';
+import ConsentMode from '@/components/ConsentMode';
 
 const SITE = 'https://www.multiwork.in';
 
@@ -68,9 +69,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <SiteFooter />
         <ServiceWorker />
-        <Analytics />
+        <ConsentMode />
         <CookieConsent />
         <AdSenseLoader />
+        <AnalyticsLoader />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { hasConsent } from '@/lib/consent';
 
 /**
  * Banner-only ad slot.
@@ -24,11 +25,7 @@ export default function BannerAd({ slot }: { slot: string }) {
     let loaded = false;
 
     const tryLoad = () => {
-      try {
-        if (localStorage.getItem('mw_consent') !== '1') return false;
-      } catch {
-        return false;
-      }
+      if (!hasConsent('ads')) return false;
       if (loaded) return true;
       loaded = true;
       observer.disconnect();
