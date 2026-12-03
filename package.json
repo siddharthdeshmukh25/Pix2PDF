@@ -9,6 +9,7 @@
     "start": "next start --hostname 127.0.0.1 --port 4317"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "fflate": "^0.8.2",
     "next": "^15.5.29",
     "nodemailer": "^6.9.16",
