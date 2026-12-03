@@ -76,7 +76,7 @@ export default function CookieConsent() {
       </p>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
         <button type="button" className="btn btn-outline" onClick={reject}>
-          Reject ads
+          Reject
         </button>
         <button type="button" className="btn btn-primary" onClick={accept}>
           Accept
