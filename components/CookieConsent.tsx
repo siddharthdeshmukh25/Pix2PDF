@@ -66,6 +66,7 @@ export default function CookieConsent() {
               localStorage.setItem(KEY, '1');
             } catch {}
             setVisible(false);
+            window.dispatchEvent(new Event('mw-consent'));
           }}
         >
           Accept

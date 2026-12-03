@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const CLIENT = 'ca-pub-7174268794296112';
 
@@ -12,17 +12,37 @@ type Props = {
 };
 
 export default function AdSense({ slot, format = 'auto', responsive = true, style }: Props) {
+  const [consented, setConsented] = useState(false);
+
   useEffect(() => {
-    if (!slot) return;
+    const check = () => {
+      try {
+        if (localStorage.getItem('mw_consent') === '1') setConsented(true);
+      } catch {
+        // ignore
+      }
+    };
+    check();
+    const handler = () => check();
+    window.addEventListener('mw-consent', handler);
+    window.addEventListener('storage', handler);
+    return () => {
+      window.removeEventListener('mw-consent', handler);
+      window.removeEventListener('storage', handler);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!consented || !slot) return;
     try {
       // @ts-ignore
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
       // ignore duplicate pushes
     }
-  }, [slot]);
+  }, [consented, slot]);
 
-  if (!slot) return null;
+  if (!consented || !slot) return null;
 
   return (
     <ins

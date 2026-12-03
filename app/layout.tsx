@@ -4,8 +4,8 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ServiceWorker from '@/components/ServiceWorker';
 import { Analytics } from '@vercel/analytics/next';
-import Script from 'next/script';
 import CookieConsent from '@/components/CookieConsent';
+import AdSenseLoader from '@/components/AdSenseLoader';
 
 const SITE = 'https://www.multiwork.in';
 
@@ -70,12 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ServiceWorker />
         <Analytics />
         <CookieConsent />
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7174268794296112"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+        <AdSenseLoader />
       </body>
     </html>
   );
