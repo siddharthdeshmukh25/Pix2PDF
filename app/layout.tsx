@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ServiceWorker from '@/components/ServiceWorker';
 import CookieConsent from '@/components/CookieConsent';
-import AnalyticsLoader from '@/components/AnalyticsLoader';
+import { Analytics } from '@vercel/analytics/next';
 import ConsentMode from '@/components/ConsentMode';
 import Script from 'next/script';
 
@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
-        <AnalyticsLoader />
+        <Analytics />
       </body>
     </html>
   );

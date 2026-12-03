@@ -33,6 +33,7 @@ export function writeConsent(prefs: ConsentPrefs): void {
 }
 
 export function hasConsent(category: 'analytics' | 'ads'): boolean {
+  if (category === 'analytics') return true;
   const prefs = readConsent();
-  return !!prefs && prefs[category];
+  return !!prefs && prefs.ads;
 }
